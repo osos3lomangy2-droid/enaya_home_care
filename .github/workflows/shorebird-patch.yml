@@ -1,0 +1,106 @@
+name: Shorebird Mobile OTA Patch
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'shorebird.yaml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Operation mode: patch (OTA update) or release (new base APK)'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - release
+      env_mode:
+        description: 'AppConfig ENV value (prod or dev)'
+        required: true
+        default: 'prod'
+        type: choice
+        options:
+          - prod
+          - dev
+
+concurrency:
+  group: shorebird-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  shorebird-android:
+    name: Shorebird Android OTA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify shorebird.yaml exists
+        run: |
+          if [ ! -f "shorebird.yaml" ]; then
+            echo "::error::shorebird.yaml not found. Run 'shorebird init' locally and commit shorebird.yaml first."
+            exit 1
+          fi
+
+      - name: Verify SHOREBIRD_TOKEN secret is set
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+        run: |
+          if [ -z "$SHOREBIRD_TOKEN" ]; then
+            echo "::error::SHOREBIRD_TOKEN secret is missing. Create a Service Account key at https://console.shorebird.dev and add it as SHOREBIRD_TOKEN in GitHub Secrets."
+            exit 1
+          fi
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Prepare .env asset for Flutter build
+        run: |
+          if [ ! -f ".env" ]; then
+            touch .env
+          fi
+
+      - name: Analyze & Test before OTA push
+        run: |
+          flutter pub get
+          flutter analyze lib test
+          flutter test --timeout 30s
+
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+
+      - name: Run Shorebird Android Patch (on push or manual patch)
+        if: ${{ github.event_name == 'push' || inputs.mode == 'patch' }}
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+        run: |
+          ENV_MODE="${{ inputs.env_mode || 'prod' }}"
+          shorebird patch android --no-confirm -- --dart-define=ENV="$ENV_MODE"
+
+      - name: Run Shorebird Android Release (manual dispatch only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'release' }}
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+        run: |
+          ENV_MODE="${{ inputs.env_mode || 'prod' }}"
+          shorebird release android --artifact apk --no-confirm -- --dart-define=ENV="$ENV_MODE"
+
+      - name: Upload Release APK artifact
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'release' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: enaya-home-care-shorebird-apk
+          path: build/app/outputs/flutter-apk/app-release.apk

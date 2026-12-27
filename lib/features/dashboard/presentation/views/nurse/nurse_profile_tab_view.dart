@@ -1,0 +1,285 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/design_system/app_colors.dart';
+import '../../../../../core/design_system/app_spacing.dart';
+import '../../../../../core/design_system/widgets/enaya_card.dart';
+import '../../../../../core/theme/app_settings_cubit.dart';
+import '../../../../auth/domain/entities/hospital_user_entity.dart';
+import '../../../../auth/presentation/screens/login_screen.dart';
+
+class NurseProfileTabView extends StatefulWidget {
+  final HospitalUserEntity user;
+
+  const NurseProfileTabView({
+    super.key,
+    required this.user,
+  });
+
+  @override
+  State<NurseProfileTabView> createState() => _NurseProfileTabViewState();
+}
+
+class _NurseProfileTabViewState extends State<NurseProfileTabView> {
+  bool _notificationsEnabled = true;
+
+  void _confirmLogout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dlgContext) => AlertDialog(
+        backgroundColor: AppColors.getSurface(context),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Row(
+          children: [
+            Icon(Icons.logout_rounded, color: AppColors.vitalCritical),
+            SizedBox(width: 8),
+            Text('تسجيل الخروج', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+          ],
+        ),
+        content: const Text(
+          'هل أنتِ متأكدة من رغبتك في تسجيل الخروج من حساب التمريض وتسليم الجلسة؟',
+          style: TextStyle(fontSize: 14),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dlgContext),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.vitalCritical),
+            onPressed: () {
+              Navigator.pop(dlgContext);
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false,
+              );
+            },
+            child: const Text('تسجيل الخروج'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final user = widget.user;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        100,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Nurse Header Card
+          EnayaCard(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 32,
+                  backgroundColor: AppColors.getPrimaryLight(context),
+                  child: const Icon(
+                    Icons.local_hospital_rounded,
+                    size: 32,
+                    color: AppColors.primaryTeal,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        user.name,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.getHeading(context),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      const Text(
+                        'أخصائية تمريض أول - عناية وتأهيل ممتد',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.primaryTeal,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'الرقم الوظيفي: NUR-55201 • SCFHS-928174',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.getTextSecondary(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpacing.md),
+
+          // Station & Shift Details Card
+          EnayaCard(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.badge_outlined, color: AppColors.primaryTeal, size: 20),
+                    const SizedBox(width: 8),
+                    Text(
+                      'بيانات المحطة والوردية الحالية',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.getHeading(context),
+                      ),
+                    ),
+                  ],
+                ),
+                const Divider(height: 18),
+                _buildInfoRow(context, Icons.meeting_room_outlined, 'فريق التمريض', 'فريق التمريض المنزلي الميداني — الرياض'),
+                _buildInfoRow(context, Icons.schedule_rounded, 'فترة المناوبة', 'الوردية الصباحية (07:00 ص - 03:00 م)'),
+                _buildInfoRow(context, Icons.supervisor_account_outlined, 'رئيسة التمريض المشرفة', 'أ. نورة الشمري'),
+                _buildInfoRow(context, Icons.phone_in_talk_outlined, 'منسق الرعاية المناوب', '920000000'),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpacing.md),
+
+          // App Settings & Preferences
+          EnayaCard(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.settings_outlined, color: AppColors.primaryTeal, size: 20),
+                    const SizedBox(width: 8),
+                    Text(
+                      'إعدادات التطبيق والمظهر',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.getHeading(context),
+                      ),
+                    ),
+                  ],
+                ),
+                const Divider(height: 18),
+
+                // Dark Mode Switch
+                BlocBuilder<AppSettingsCubit, AppSettingsState>(
+                  builder: (context, settings) {
+                    final isDark = settings.themeMode == ThemeMode.dark;
+                    return SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('الوضع الداكن (Dark Mode)', style: TextStyle(fontSize: 13)),
+                      secondary: Icon(
+                        isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                        color: AppColors.primaryTeal,
+                      ),
+                      value: isDark,
+                      activeThumbColor: AppColors.primaryTeal,
+                      onChanged: (_) => context.read<AppSettingsCubit>().toggleTheme(),
+                    );
+                  },
+                ),
+
+                // Language Switch
+                BlocBuilder<AppSettingsCubit, AppSettingsState>(
+                  builder: (context, settings) {
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.translate_rounded, color: AppColors.primaryTeal),
+                      title: const Text('لغة التطبيق', style: TextStyle(fontSize: 13)),
+                      trailing: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.getPrimaryLight(context),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          settings.isArabic ? 'العربية' : 'English',
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppColors.primaryTeal),
+                        ),
+                      ),
+                      onTap: () => context.read<AppSettingsCubit>().toggleLanguage(),
+                    );
+                  },
+                ),
+
+                // Notifications Toggle
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('تنبيهات جرعات الأدوية والقياسات المستعجلة', style: TextStyle(fontSize: 13)),
+                  secondary: const Icon(Icons.notifications_active_outlined, color: AppColors.primaryTeal),
+                  value: _notificationsEnabled,
+                  activeThumbColor: AppColors.primaryTeal,
+                  onChanged: (val) => setState(() => _notificationsEnabled = val),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpacing.lg),
+
+          // Logout Button
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.vitalCritical,
+              side: const BorderSide(color: AppColors.vitalCritical, width: 1.2),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSpacing.radiusMd)),
+            ),
+            icon: const Icon(Icons.logout_rounded),
+            label: const Text(
+              'تسجيل الخروج من حساب التمريض',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+            ),
+            onPressed: () => _confirmLogout(context),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(BuildContext context, IconData icon, String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Icon(icon, size: 17, color: AppColors.getTextSecondary(context)),
+          const SizedBox(width: 8),
+          Text(
+            '$title: ',
+            style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.getTextPrimary(context),
+              ),
+              textAlign: TextAlign.end,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
