@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/auth/role_permissions.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/app_glass.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/widgets/enaya_animations.dart';
 import '../../../../core/design_system/widgets/responsive_content.dart';
@@ -56,7 +57,7 @@ class OverviewTabView extends StatelessWidget {
           AppSpacing.md,
           AppSpacing.sm,
           AppSpacing.md,
-          AppSpacing.lg,
+          104,
         ),
         child: ResponsiveContent(
           child: Column(
@@ -82,7 +83,6 @@ class OverviewTabView extends StatelessWidget {
 
   // ==================== 1. ترحيب هادئ على الكانفس مباشرة (بدون صندوق ثقيل) ====================
   Widget _buildCalmHeroCard(BuildContext context) {
-    final isDark = AppColors.isDark(context);
     final activeMember = activeFamilyMember;
     final hasFamilySwitcher =
         familyMembers.isNotEmpty && onSelectFamilyMember != null;
@@ -91,8 +91,9 @@ class OverviewTabView extends StatelessWidget {
         ? AppStrings.tr('صباح الخير', 'Good morning')
         : AppStrings.tr('مساء الخير', 'Good evening');
 
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xs, bottom: AppSpacing.xs),
+    return AppGlass.heroCard(
+      context: context,
+      padding: const EdgeInsets.all(AppSpacing.mlg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -106,7 +107,7 @@ class OverviewTabView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.getTextSecondary(context),
+                    color: Colors.white.withValues(alpha: 0.86),
                   ),
                 ),
               ),
@@ -115,28 +116,32 @@ class OverviewTabView extends StatelessWidget {
                 onTap: () => AppConfig.triggerEmergencyCall(context),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
                 child: Container(
-                  constraints: const BoxConstraints(minHeight: 34),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  constraints: const BoxConstraints(minHeight: 36),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: isDark ? AppColors.errorBgDark : AppColors.errorBgLight,
+                    color: Colors.white.withValues(alpha: 0.94),
                     borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+                    border: Border.all(
+                      color: AppColors.errorRed.withValues(alpha: 0.25),
+                      width: 1,
+                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.phone_in_talk_rounded,
-                        size: 13,
-                        color: isDark ? AppColors.errorRedDark : AppColors.errorRed,
+                        size: 14,
+                        color: AppColors.errorRed,
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 5),
                       Text(
                         AppStrings.tr('طوارئ 997', '997'),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: isDark ? AppColors.errorRedDark : AppColors.errorRed,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                          color: AppColors.errorRed,
+                          fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
                     ],
@@ -145,47 +150,51 @@ class OverviewTabView extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 6),
           Text(
             patient.name,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: AppColors.getTextPrimary(context),
-              height: 1.3,
+              color: Colors.white,
+              height: 1.35,
             ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             AppStrings.tr(
               'نهتم بك وبأحبابك في راحة منزلك',
               'Caring for you and your loved ones at home',
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 13,
-              color: AppColors.getTextSecondary(context),
+              fontWeight: FontWeight.w400,
+              color: Colors.white.withValues(alpha: 0.85),
+              height: 1.45,
             ),
           ),
           if (hasFamilySwitcher) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             InkWell(
               onTap: () => _showFamilySwitcherSheet(context),
               borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                decoration: BoxDecoration(
-                  color: AppColors.getSurface(context),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: AppGlass.glassPillDecoration(
+                  context: context,
+                  onDarkHero: true,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.person_outline_rounded,
                       size: 16,
-                      color: AppColors.getPrimary(context),
+                      color: Colors.white,
                     ),
                     const SizedBox(width: 6),
                     Flexible(
@@ -195,10 +204,10 @@ class OverviewTabView extends StatelessWidget {
                             : activeMember.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.getTextPrimary(context),
+                          color: Colors.white,
                         ),
                       ),
                     ),
@@ -206,7 +215,7 @@ class OverviewTabView extends StatelessWidget {
                     Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 16,
-                      color: AppColors.getTextSecondary(context),
+                      color: Colors.white.withValues(alpha: 0.9),
                     ),
                   ],
                 ),
@@ -413,9 +422,9 @@ class OverviewTabView extends StatelessWidget {
           itemCount: categories.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            mainAxisExtent: textScale > 1.25 ? 92 : 76,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            mainAxisExtent: textScale > 1.25 ? 132 : 96,
           ),
           itemBuilder: (context, idx) {
             final item = categories[idx];
@@ -436,17 +445,34 @@ class OverviewTabView extends StatelessWidget {
                           ? AppColors.successBgDark
                           : AppColors.successBgLight)
                       : AppColors.getSurface(context),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                   border: Border.all(
                     color: isPackage
-                        ? AppColors.accentEmerald.withValues(alpha: 0.25)
+                        ? AppColors.accentEmerald.withValues(alpha: 0.30)
                         : AppColors.getBorder(context),
-                    width: 0.9,
+                    width: 1.0,
                   ),
+                  boxShadow: isDark
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: AppColors.headingPetrol.withValues(alpha: 0.04),
+                            blurRadius: 12,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
                 ),
                 child: Row(
                   children: [
-                    Icon(item.icon, size: 22, color: iconColor),
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: iconColor.withValues(alpha: isDark ? 0.16 : 0.10),
+                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                      ),
+                      child: Icon(item.icon, size: 20, color: iconColor),
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
@@ -455,26 +481,26 @@ class OverviewTabView extends StatelessWidget {
                         children: [
                           Text(
                             item.title,
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: AppColors.getTextPrimary(context),
-                              height: 1.25,
+                              height: 1.3,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             item.subtitle,
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12,
                               color: isPackage
                                   ? iconColor
                                   : AppColors.getTextSecondary(context),
-                              height: 1.2,
+                              height: 1.25,
                             ),
                           ),
                         ],
@@ -494,14 +520,14 @@ class OverviewTabView extends StatelessWidget {
           child: Text(
             AppStrings.tr('الأكثر طلباً في بيتك', 'Most Requested at Home'),
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 15,
               fontWeight: FontWeight.w700,
               color: AppColors.getTextPrimary(context),
             ),
           ),
         ),
         SizedBox(
-          height: textScale > 1.25 ? 92 : 76,
+          height: textScale > 1.25 ? 128 : 92,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
@@ -774,7 +800,7 @@ class OverviewTabView extends StatelessWidget {
               height: 38,
               decoration: BoxDecoration(
                 color: AppColors.getSurfaceHigh(context),
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
               child: Icon(icon, color: AppColors.getPrimary(context), size: 20),
             ),
@@ -785,20 +811,24 @@ class OverviewTabView extends StatelessWidget {
                 children: [
                   Text(
                     title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.getTextPrimary(context),
+                      height: 1.35,
                     ),
                   ),
-                  const SizedBox(height: 1),
+                  const SizedBox(height: 2),
                   Text(
                     subtitle,
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.getTextSecondary(context),
+                      height: 1.35,
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
@@ -932,12 +962,12 @@ class OverviewTabView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: AppColors.getSurface(context),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           border: Border.all(
             color: accentGreen
-                ? AppColors.accentEmerald.withValues(alpha: 0.3)
+                ? AppColors.accentEmerald.withValues(alpha: 0.30)
                 : AppColors.getBorder(context),
-            width: 0.9,
+            width: 1.0,
           ),
         ),
         child: Column(
@@ -946,23 +976,25 @@ class OverviewTabView extends StatelessWidget {
           children: [
             Text(
               title,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.getTextPrimary(context),
+                height: 1.3,
               ),
             ),
             const SizedBox(height: 3),
             Text(
               meta,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: accentGreen ? FontWeight.w700 : FontWeight.w400,
                 color: accentGreen ? accent : AppColors.getTextSecondary(context),
+                height: 1.25,
               ),
             ),
           ],

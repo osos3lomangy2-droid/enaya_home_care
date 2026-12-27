@@ -954,9 +954,10 @@ class _DashboardViewState extends State<_DashboardView> {
           // Mobile Screen Layout with Clean AppBar & Floating Glassmorphic Nav Bar
           return Scaffold(
             backgroundColor: AppColors.getBackground(context),
-            extendBody: false,
+            extendBody: true,
             appBar: AppBar(
               backgroundColor: AppColors.getBackground(context),
+              surfaceTintColor: Colors.transparent,
               elevation: 0,
               scrolledUnderElevation: 0,
               toolbarHeight: 58,
@@ -975,7 +976,7 @@ class _DashboardViewState extends State<_DashboardView> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.getHeading(context),
                     ),
                   ),
@@ -983,9 +984,9 @@ class _DashboardViewState extends State<_DashboardView> {
                     const SizedBox(height: 1),
                     Text(
                       _currentUser.isDoctor
-                          ? 'د. خالد القحطاني • طبيب معالج'
+                          ? '${_currentUser.name} • طبيب منزلي'
                           : _currentUser.isNurse
-                              ? 'أ. مريم السالم • محطة التمريض'
+                              ? '${_currentUser.name} • التمريض المنزلي'
                               : _effectivePatient.name,
                       style: TextStyle(
                         fontSize: 12,

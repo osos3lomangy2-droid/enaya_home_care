@@ -752,7 +752,7 @@ class _HomeCareCatalogScreenState extends State<HomeCareCatalogScreen>
                           ),
                         ),
                         SizedBox(
-                          height: 48,
+                          height: 52,
                           child: ListView(
                             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                             scrollDirection: Axis.horizontal,
@@ -808,7 +808,7 @@ class _HomeCareCatalogScreenState extends State<HomeCareCatalogScreen>
                         ),
                         if (_selectedCategory == 'all' && _searchQuery.isEmpty)
                           SizedBox(
-                            height: 40,
+                            height: 44,
                             child: ListView(
                               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                               scrollDirection: Axis.horizontal,

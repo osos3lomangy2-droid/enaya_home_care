@@ -41,7 +41,7 @@ class AppGlass {
     return AppColors.isDark(context) ? darkGlassBorder : lightGlassBorder;
   }
 
-  /// تصميم صندوق زجاجي قياسي (BoxDecoration)
+  /// تصميم صندوق زجاجي قياسي (BoxDecoration) مع لمعة زجاجية راقية
   static BoxDecoration boxDecoration(
     BuildContext context, {
     double radius = AppSpacing.radiusLg,
@@ -49,18 +49,135 @@ class AppGlass {
   }) {
     final isDark = AppColors.isDark(context);
     return BoxDecoration(
-      color: getSurface(context, forceSolid: forceSolid),
+      color: forceSolid ? getSurface(context, forceSolid: true) : null,
+      gradient: forceSolid
+          ? null
+          : LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: isDark
+                  ? [
+                      AppColors.darkSurface.withValues(alpha: 0.86),
+                      AppColors.darkSurface.withValues(alpha: 0.72),
+                    ]
+                  : [
+                      Colors.white.withValues(alpha: 0.88),
+                      Colors.white.withValues(alpha: 0.74),
+                    ],
+            ),
       borderRadius: BorderRadius.circular(radius),
-      border: Border.all(color: getBorder(context), width: 1.2),
+      border: Border.all(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.14)
+            : Colors.white.withValues(alpha: 0.72),
+        width: 1.2,
+      ),
       boxShadow: [
         BoxShadow(
           color: isDark
-              ? Colors.black.withValues(alpha: 0.3)
-              : Colors.black.withValues(alpha: 0.06),
-          blurRadius: 16,
-          offset: const Offset(0, 4),
+              ? Colors.black.withValues(alpha: 0.34)
+              : AppColors.headingPetrol.withValues(alpha: 0.08),
+          blurRadius: 20,
+          spreadRadius: 0,
+          offset: const Offset(0, 6),
         ),
       ],
+    );
+  }
+
+  /// بطاقة هيرو زجاجية فاخرة بتدرج هوية العالمية (Deep Petrol -> Primary Teal)
+  static Widget heroCard({
+    required BuildContext context,
+    required Widget child,
+    double radius = AppSpacing.radiusLg,
+    EdgeInsetsGeometry? padding,
+  }) {
+    final isDark = AppColors.isDark(context);
+    return RepaintBoundary(
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: isDark
+                ? const [Color(0xFF0A3D46), Color(0xFF105A66)]
+                : const [AppColors.headingPetrol, AppColors.primaryTeal],
+          ),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: isDark ? 0.16 : 0.24),
+            width: 1.1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.headingPetrol.withValues(alpha: isDark ? 0.38 : 0.20),
+              blurRadius: 22,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: Stack(
+            children: [
+              // لمعة زجاجية ناعمة في الزاوية العلوية
+              PositionedDirectional(
+                top: -36,
+                end: -28,
+                child: IgnorePointer(
+                  child: Container(
+                    width: 132,
+                    height: 132,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          Colors.white.withValues(alpha: 0.18),
+                          Colors.white.withValues(alpha: 0.0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: padding ?? const EdgeInsets.all(AppSpacing.mlg),
+                child: child,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// كبسولة زجاجية شفافة للشرائح والأزرار العلوية فوق الهيرو
+  static BoxDecoration glassPillDecoration({
+    bool onDarkHero = false,
+    required BuildContext context,
+  }) {
+    final isDark = AppColors.isDark(context);
+    if (onDarkHero) {
+      return BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.28),
+          width: 1.0,
+        ),
+      );
+    }
+    return BoxDecoration(
+      color: isDark
+          ? AppColors.darkSurface.withValues(alpha: 0.80)
+          : Colors.white.withValues(alpha: 0.85),
+      borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+      border: Border.all(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.14)
+            : AppColors.headingPetrol.withValues(alpha: 0.12),
+        width: 1.0,
+      ),
     );
   }
 

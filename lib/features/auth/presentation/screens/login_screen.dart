@@ -478,16 +478,18 @@ class _LoginViewState extends State<_LoginView> {
                                           borderRadius: BorderRadius.circular(9),
                                         ),
                                         alignment: Alignment.center,
-                                        child: Text(
-                                          'تسجيل الدخول',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                            color: !_isNewPatient
-                                                ? Colors.white
-                                                : AppColors.getTextSecondary(context),
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            'تسجيل الدخول',
+                                            maxLines: 1,
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                              color: !_isNewPatient
+                                                  ? Colors.white
+                                                  : AppColors.getTextSecondary(context),
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -505,16 +507,18 @@ class _LoginViewState extends State<_LoginView> {
                                           borderRadius: BorderRadius.circular(9),
                                         ),
                                         alignment: Alignment.center,
-                                        child: Text(
-                                          'حساب مريض جديد',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                            color: _isNewPatient
-                                                ? Colors.white
-                                                : AppColors.getTextSecondary(context),
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            'حساب مريض جديد',
+                                            maxLines: 1,
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                              color: _isNewPatient
+                                                  ? Colors.white
+                                                  : AppColors.getTextSecondary(context),
+                                            ),
                                           ),
                                         ),
                                       ),
