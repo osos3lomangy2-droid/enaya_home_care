@@ -1,0 +1,24 @@
+name: Release to Portfolio
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  release:
+    uses: osos3lomangy2-droid/osos3lomangy2-droid.github.io/.github/workflows/reusable-flutter-release.yml@main
+    with:
+      app_id: 'enaya-home-care'
+      app_title: 'Alalameya Home Care'
+      project_index: '06'
+      release_tag: 'enaya-home-care-latest'
+      asset_name: 'enaya-home-care-latest.apk'
+      build_mode: 'apk'
+      working_directory: '.'
+      java_version: '17'
+      uses_env: true
+    secrets:
+      PORTFOLIO_RELEASE_TOKEN: ${{ secrets.PORTFOLIO_RELEASE_TOKEN }}
+      ENV_FILE: ${{ secrets.ENV_FILE }}
