@@ -11,7 +11,7 @@ jobs:
     uses: osos3lomangy2-droid/osos3lomangy2-droid.github.io/.github/workflows/reusable-flutter-release.yml@main
     with:
       app_id: 'enaya-home-care'
-      app_title: 'Alalameya Home Care'
+      app_title: 'Enaya Home Care'
       project_index: '06'
       release_tag: 'enaya-home-care-latest'
       asset_name: 'enaya-home-care-latest.apk'
