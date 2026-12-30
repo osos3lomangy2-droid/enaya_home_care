@@ -49,7 +49,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Apple Pay / مدى'), findsOneWidget);
       expect(find.text('محفظة العائلة'), findsOneWidget);
-      expect(find.text('مواطن سعودي (0% ضريبة)'), findsOneWidget);
+      expect(find.text('مواطن سعودي (0% طبية مؤهلة)'), findsOneWidget);
       expect(find.text('كود الخصم / الحملة (مثال: ENAYA15)'), findsOneWidget);
       expect(find.textContaining('تأكيد ودفع'), findsOneWidget);
     });

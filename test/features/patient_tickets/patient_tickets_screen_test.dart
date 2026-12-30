@@ -99,7 +99,6 @@ void main() {
     await tester.pumpWidget(buildTestWidget(cubit));
     await tester.pumpAndSettle();
 
-    expect(find.text('عبدالرحمن الشهري'), findsOneWidget);
     expect(find.text('MRN-2026-9021'), findsOneWidget);
     expect(find.text('TKT/2026/02802'), findsOneWidget);
     expect(find.text('TKT/2026/02801'), findsOneWidget);

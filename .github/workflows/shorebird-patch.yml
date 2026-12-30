@@ -5,6 +5,7 @@ on:
     branches: [master, main]
     paths:
       - 'lib/**'
+      - 'test/**'
       - 'assets/**'
       - 'pubspec.yaml'
       - 'shorebird.yaml'

@@ -232,7 +232,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('إرسال نداء SOS فوراً'));
       await tester.pumpAndSettle();
-      expect(find.text('تم الإرسال'), findsOneWidget);
+      // In offline widget tests without a live Odoo server, SOS reports a real error instead of faking success.
+      expect(find.textContaining('تعذر'), findsAtLeastNWidgets(1));
     });
 
     testWidgets('CaregiverHandoverScreen signs handover and requests backup', (tester) async {
