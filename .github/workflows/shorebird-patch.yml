@@ -106,3 +106,34 @@ jobs:
         with:
           name: enaya-home-care-shorebird-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish Shorebird APK to Portfolio Release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'release' }}
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_RELEASE_TOKEN }}
+        run: |
+          TARGET_REPO="osos3lomangy2-droid/osos3lomangy2-droid.github.io"
+          TAG="enaya-home-care-latest"
+          VER="$(grep -E '^version:' pubspec.yaml | head -n1 | awk '{print $2}' | tr -d '\r')"
+          APK_SRC="build/app/outputs/flutter-apk/app-release.apk"
+          APK_NAMED="${RUNNER_TEMP}/enaya-home-care-latest.apk"
+          cp "$APK_SRC" "$APK_NAMED"
+          UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          TITLE="Enaya Home Care · v${VER} (Shorebird OTA)"
+          if gh release view "$TAG" --repo "$TARGET_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAMED" --repo "$TARGET_REPO" --clobber
+            gh release edit "$TAG" --repo "$TARGET_REPO" --title "$TITLE"
+          else
+            gh release create "$TAG" "$APK_NAMED" --repo "$TARGET_REPO" --title "$TITLE"
+          fi
+          jq -n \
+            --arg app_id "enaya-home-care" \
+            --arg version "$VER" \
+            --arg release_tag "$TAG" \
+            --arg asset_name "enaya-home-care-latest.apk" \
+            --arg build_mode "apk" \
+            --arg source_repo "osos3lomangy2-droid/enaya_home_care" \
+            --arg commit_sha "${{ github.sha }}" \
+            --arg updated_at "$UPDATED_AT" \
+            '{event_type: "sync-portfolio-releases", client_payload: {app_id: $app_id, version: $version, release_tag: $release_tag, asset_name: $asset_name, build_mode: $build_mode, source_repo: $source_repo, commit_sha: $commit_sha, updated_at: $updated_at}}' \
+            | gh api "repos/${TARGET_REPO}/dispatches" --input - || true
