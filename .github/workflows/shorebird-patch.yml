@@ -90,7 +90,7 @@ jobs:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
         run: |
           ENV_MODE="${{ inputs.env_mode || 'prod' }}"
-          shorebird patch android --no-confirm -- --dart-define=ENV="$ENV_MODE"
+          shorebird patch android --release-version=latest --track=stable --no-confirm -- --dart-define=ENV="$ENV_MODE"
 
       - name: Run Shorebird Android Release (manual dispatch only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'release' }}
