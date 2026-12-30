@@ -5,6 +5,7 @@ import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/widgets/enaya_button.dart';
 import '../../../../core/design_system/widgets/enaya_card.dart';
+import '../../../../core/design_system/widgets/enaya_loaders.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/localization/app_strings.dart';
@@ -44,9 +45,12 @@ class _OtpScreenState extends State<OtpScreen> {
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
   Timer? _timer;
+  Timer? _autoVerifyTimer;
   int _countdownSeconds = 60;
   bool _isResendEnabled = false;
   bool _isVerifying = false;
+  bool _isRequestingOtp = false;
+  String? _debugOtp;
   String? _otpStatusError;
 
   @override
@@ -67,17 +71,26 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   Future<void> _requestLiveOtp() async {
+    if (mounted) {
+      setState(() {
+        _isRequestingOtp = true;
+        _otpStatusError = null;
+        _debugOtp = null;
+      });
+    }
     try {
-      await sl<AuthRemoteDataSource>().requestOtp(
+      final res = await sl<AuthRemoteDataSource>().requestOtp(
         phone: widget.phone,
         name: widget.name,
         nationalId: widget.nationalId,
         gender: widget.gender,
         bloodGroup: widget.bloodGroup,
       );
+      final rawDebugOtp = res['debug_otp']?.toString().trim() ?? '';
       if (mounted) {
         setState(() {
           _otpStatusError = null;
+          _debugOtp = rawDebugOtp.isNotEmpty ? rawDebugOtp : null;
         });
       }
     } catch (e) {
@@ -86,7 +99,29 @@ class _OtpScreenState extends State<OtpScreen> {
           _otpStatusError = _extractErrorMessage(e);
         });
       }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isRequestingOtp = false;
+        });
+      }
     }
+  }
+
+  void _applyDebugOtpAndVerify() {
+    final code = (_debugOtp ?? '').replaceAll(RegExp(r'\D'), '');
+    if (code.length < 6 || _isVerifying) return;
+    for (int i = 0; i < 6; i++) {
+      _controllers[i].text = code[i];
+    }
+    FocusScope.of(context).unfocus();
+    setState(() {});
+    _autoVerifyTimer?.cancel();
+    _autoVerifyTimer = Timer(const Duration(milliseconds: 500), () {
+      if (mounted && !_isVerifying) {
+        _onVerifyPressed();
+      }
+    });
   }
 
   void _startCountdown() {
@@ -113,6 +148,7 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _autoVerifyTimer?.cancel();
     for (final c in _controllers) {
       c.dispose();
     }
@@ -307,7 +343,101 @@ class _OtpScreenState extends State<OtpScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.lg),
+
+                    if (_isRequestingOtp) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.getPrimaryLight(context),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.getPrimary(context).withValues(alpha: 0.25),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            EnayaInlineSpinner(
+                              size: 16,
+                              color: AppColors.getPrimary(context),
+                            ),
+                            const SizedBox(width: 10),
+                            Flexible(
+                              child: Text(
+                                'جاري إصدار رمز التحقق...',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.getHeading(context),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ] else if (_debugOtp != null && _debugOtp!.isNotEmpty) ...[
+                      InkWell(
+                        onTap: _applyDebugOtpAndVerify,
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 11,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.getPrimaryLight(context),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppColors.primaryTeal.withValues(alpha: 0.45),
+                              width: 1,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.touch_app_rounded,
+                                size: 18,
+                                color: AppColors.primaryTeal,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text.rich(
+                                  TextSpan(
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.getHeading(context),
+                                      height: 1.4,
+                                    ),
+                                    children: [
+                                      const TextSpan(text: 'رمز التحقق (وضع التجربة): '),
+                                      TextSpan(
+                                        text: _debugOtp,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.primaryTeal,
+                                          letterSpacing: 1.4,
+                                          fontFeatures: [FontFeature.tabularFigures()],
+                                        ),
+                                      ),
+                                      const TextSpan(text: ' — اضغط للتعبئة التلقائية'),
+                                    ],
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
 
                     // خانات إدخال الـ OTP الستة
                     FittedBox(
