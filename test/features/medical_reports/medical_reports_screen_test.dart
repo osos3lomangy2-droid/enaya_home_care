@@ -25,7 +25,7 @@ void main() {
               'report_type': 'lab',
               'report_type_label': 'تحاليل مخبرية',
               'date': '2026-12-20',
-              'laboratory_name': 'مختبر العالمية للرعاية المنزلية',
+              'laboratory_name': 'مختبر عناية للرعاية المنزلية',
               'state': 'confirmed',
               'result_value': '5.6 %',
               'normal_range': '4.0 - 5.7 %',

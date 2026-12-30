@@ -92,6 +92,7 @@ class _DashboardViewState extends State<_DashboardView> {
   late List<FamilyMember> _familyMembers;
   late List<CaregiverAccess> _caregivers;
   String _selectedFamilyId = 'self';
+  DateTime? _lastBackPressAt;
 
   @override
   void initState() {
@@ -499,8 +500,10 @@ class _DashboardViewState extends State<_DashboardView> {
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.getTextSecondary(context),
+                      height: 1.35,
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
+                    softWrap: true,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
@@ -618,9 +621,8 @@ class _DashboardViewState extends State<_DashboardView> {
     } else {
       return [
         AppStrings.tabHome,
-        AppStrings.tabAppointments,
-        AppStrings.tabMyHealth,
         AppStrings.tabServices,
+        AppStrings.tabMyHealth,
         AppStrings.tabMyAccount,
       ];
     }
@@ -819,213 +821,244 @@ class _DashboardViewState extends State<_DashboardView> {
         final tabViews = _getTabViews(cubit);
         final safeIndex = state.selectedIndex < tabViews.length ? state.selectedIndex : 0;
 
-        if (isDesktop) {
-          // Desktop / Tablet Wide Screen Layout with Persistent SideNavBar
-          return Scaffold(
-            backgroundColor: AppColors.getBackground(context),
-            body: Row(
-              children: [
-                // Right Side Navigation Bar (RTL)
-                SideNavBar(
-                  patient: widget.patient,
-                  user: _currentUser,
-                  selectedIndex: safeIndex,
-                  onItemSelected: (index) {
-                HapticFeedback.selectionClick();
-                cubit.selectTab(index);
-              },
+        void handleBackNavigation() {
+          if (safeIndex != 0) {
+            cubit.selectTab(0);
+            return;
+          }
+          final now = DateTime.now();
+          if (_lastBackPressAt == null ||
+              now.difference(_lastBackPressAt!) > const Duration(seconds: 2)) {
+            _lastBackPressAt = now;
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                const SnackBar(
+                  content: Text('اضغط رجوع مرة أخرى للخروج من التطبيق'),
+                  duration: Duration(seconds: 2),
                 ),
+              );
+            return;
+          }
+          SystemNavigator.pop();
+        }
 
-                // Main Content Area
-                Expanded(
-                  child: Column(
-                    children: [
-                      // Top Bar Header
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
-                          vertical: AppSpacing.md,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.getSurface(context),
-                          border: Border(
-                            bottom: BorderSide(
-                              color: AppColors.getBorder(context),
-                              width: 1.0,
+        final Widget contentScaffold = isDesktop
+            ? Scaffold(
+                backgroundColor: AppColors.getBackground(context),
+                body: Row(
+                  children: [
+                    // Right Side Navigation Bar (RTL)
+                    SideNavBar(
+                      patient: widget.patient,
+                      user: _currentUser,
+                      selectedIndex: safeIndex,
+                      onItemSelected: (index) {
+                        HapticFeedback.selectionClick();
+                        cubit.selectTab(index);
+                      },
+                    ),
+
+                    // Main Content Area
+                    Expanded(
+                      child: Column(
+                        children: [
+                          // Top Bar Header
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.lg,
+                              vertical: AppSpacing.md,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.getSurface(context),
+                              border: Border(
+                                bottom: BorderSide(
+                                  color: AppColors.getBorder(context),
+                                  width: 1.0,
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    tabTitles[safeIndex],
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.getHeading(context),
+                                    ),
+                                    maxLines: 2,
+                                    softWrap: true,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                // Role Badge & Switcher Button
+                                _buildRoleBadge(context),
+                                const SizedBox(width: AppSpacing.sm),
+                                // Theme Mode Toggle Button
+                                BlocBuilder<AppSettingsCubit, AppSettingsState>(
+                                  builder: (context, settings) {
+                                    final isDark = settings.themeMode == ThemeMode.dark;
+                                    return IconButton(
+                                      icon: Icon(
+                                        isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                                        color: AppColors.getPrimary(context),
+                                      ),
+                                      tooltip: isDark ? AppStrings.themeLight : AppStrings.themeDark,
+                                      onPressed: () => context.read<AppSettingsCubit>().toggleTheme(),
+                                    );
+                                  },
+                                ),
+                                // Language Switch Button
+                                BlocBuilder<AppSettingsCubit, AppSettingsState>(
+                                  builder: (context, settings) {
+                                    return TextButton(
+                                      onPressed: () => context.read<AppSettingsCubit>().toggleLanguage(),
+                                      child: Text(
+                                        settings.isArabic ? 'English' : 'عربي',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.getPrimary(context),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                // Real-time Sync Badge
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.sm + 2,
+                                    vertical: AppSpacing.xs,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.getPrimaryLight(context),
+                                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.sync_rounded,
+                                        size: 15,
+                                        color: AppColors.getPrimary(context),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        AppStrings.realTimeSync,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.getPrimary(context),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                              ],
                             ),
                           ),
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                tabTitles[safeIndex],
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.getHeading(context),
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            // Role Badge & Switcher Button
-                            _buildRoleBadge(context),
-                            const SizedBox(width: AppSpacing.sm),
-                            // Theme Mode Toggle Button
-                            BlocBuilder<AppSettingsCubit, AppSettingsState>(
-                              builder: (context, settings) {
-                                final isDark = settings.themeMode == ThemeMode.dark;
-                                return IconButton(
-                                  icon: Icon(
-                                    isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                                    color: AppColors.getPrimary(context),
-                                  ),
-                                  tooltip: isDark ? AppStrings.themeLight : AppStrings.themeDark,
-                                  onPressed: () => context.read<AppSettingsCubit>().toggleTheme(),
-                                );
-                              },
-                            ),
-                            // Language Switch Button
-                            BlocBuilder<AppSettingsCubit, AppSettingsState>(
-                              builder: (context, settings) {
-                                return TextButton(
-                                  onPressed: () => context.read<AppSettingsCubit>().toggleLanguage(),
-                                  child: Text(
-                                    settings.isArabic ? 'English' : 'عربي',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.getPrimary(context),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            // Real-time Sync Badge
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.sm + 2,
-                                vertical: AppSpacing.xs,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.getPrimaryLight(context),
-                                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.sync_rounded,
-                                    size: 15,
-                                    color: AppColors.getPrimary(context),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    AppStrings.realTimeSync,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.getPrimary(context),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                          ],
-                        ),
-                      ),
 
-                      // Content Body
-                      Expanded(
-                        child: IndexedStack(
-                          index: safeIndex,
-                          children: tabViews,
-                        ),
+                          // Content Body
+                          Expanded(
+                            child: IndexedStack(
+                              index: safeIndex,
+                              children: tabViews,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        } else {
-          // Mobile Screen Layout with Clean AppBar & Floating Glassmorphic Nav Bar
-          return Scaffold(
-            backgroundColor: AppColors.getBackground(context),
-            extendBody: true,
-            appBar: AppBar(
-              backgroundColor: AppColors.getBackground(context),
-              surfaceTintColor: Colors.transparent,
-              elevation: 0,
-              scrolledUnderElevation: 0,
-              toolbarHeight: 58,
-              centerTitle: false,
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    safeIndex == 0
-                        ? (_currentUser.isPatient
-                            ? 'العالمية للرعاية'
-                            : tabTitles[safeIndex])
-                        : tabTitles[safeIndex],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.getHeading(context),
-                    ),
-                  ),
-                  if (safeIndex != 0 || !_currentUser.isPatient) ...[
-                    const SizedBox(height: 1),
-                    Text(
-                      _currentUser.isDoctor
-                          ? '${_currentUser.name} • طبيب منزلي'
-                          : _currentUser.isNurse
-                              ? '${_currentUser.name} • التمريض المنزلي'
-                              : _effectivePatient.name,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: _currentUser.isDoctor
-                            ? AppColors.getPrimary(context)
-                            : _currentUser.isNurse
-                                ? AppColors.vitalNormal
-                                : AppColors.getTextSecondary(context),
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
-                ],
-              ),
-              actions: [
-                if (RolePermissions.canSwitchRole && !_currentUser.isPatient) ...[
-                  _buildRoleBadge(context),
-                  const SizedBox(width: 4),
-                ],
-                const SizedBox(width: 4),
-              ],
-            ),
-            drawer: null,
-            body: IndexedStack(
-              index: safeIndex,
-              children: tabViews,
-            ),
-            bottomNavigationBar: EnayaFloatingGlassNavBar(
-              selectedIndex: safeIndex,
-              onItemSelected: (index) {
-                HapticFeedback.selectionClick();
-                cubit.selectTab(index);
-              },
-              items: _navBarItems,
-            ),
-          );
-        }
+                ),
+              )
+            : Scaffold(
+                backgroundColor: AppColors.getBackground(context),
+                extendBody: true,
+                appBar: AppBar(
+                  backgroundColor: AppColors.getBackground(context),
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  toolbarHeight: 62,
+                  centerTitle: false,
+                  title: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        safeIndex == 0
+                            ? (_currentUser.isPatient
+                                ? 'عناية للرعاية المنزلية'
+                                : tabTitles[safeIndex])
+                            : tabTitles[safeIndex],
+                        maxLines: 2,
+                        softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.getHeading(context),
+                          height: 1.25,
+                        ),
+                      ),
+                      if (safeIndex != 0 || !_currentUser.isPatient) ...[
+                        const SizedBox(height: 1),
+                        Text(
+                          _currentUser.isDoctor
+                              ? '${_currentUser.name} • طبيب منزلي'
+                              : _currentUser.isNurse
+                                  ? '${_currentUser.name} • التمريض المنزلي'
+                                  : _effectivePatient.name,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: _currentUser.isDoctor
+                                ? AppColors.getPrimary(context)
+                                : _currentUser.isNurse
+                                    ? AppColors.vitalNormal
+                                    : AppColors.getTextSecondary(context),
+                          ),
+                          maxLines: 2,
+                          softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
+                  ),
+                  actions: [
+                    if (RolePermissions.canSwitchRole && !_currentUser.isPatient) ...[
+                      _buildRoleBadge(context),
+                      const SizedBox(width: 4),
+                    ],
+                    const SizedBox(width: 4),
+                  ],
+                ),
+                drawer: null,
+                body: IndexedStack(
+                  index: safeIndex,
+                  children: tabViews,
+                ),
+                bottomNavigationBar: EnayaFloatingGlassNavBar(
+                  selectedIndex: safeIndex,
+                  onItemSelected: (index) {
+                    HapticFeedback.selectionClick();
+                    cubit.selectTab(index);
+                  },
+                  items: _navBarItems,
+                ),
+              );
+
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            handleBackNavigation();
+          },
+          child: contentScaffold,
+        );
       },
       ),
     );

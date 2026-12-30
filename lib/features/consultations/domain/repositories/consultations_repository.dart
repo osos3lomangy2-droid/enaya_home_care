@@ -14,7 +14,7 @@ abstract class ConsultationsRepository {
     required int consultationId,
     required String content,
     String senderType = 'patient',
-    String senderName = 'عبدالرحمن الشهري',
+    String senderName = '',
   });
 }
 

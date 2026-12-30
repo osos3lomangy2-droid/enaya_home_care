@@ -666,7 +666,7 @@ class _MedicalReportsView extends StatelessWidget {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'يحمل هذا التقرير رمز توثيق إلكتروني معتمد رسمياً من العالمية للرعاية المنزلية.',
+                        'يحمل هذا التقرير رمز توثيق إلكتروني معتمد رسمياً من عناية للرعاية المنزلية.',
                         style: TextStyle(fontSize: 12, color: AppColors.vitalNormal),
                       ),
                     ),

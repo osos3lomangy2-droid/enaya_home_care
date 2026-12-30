@@ -13,9 +13,9 @@ class AppStrings {
   static String get currencyLabel => isArabic ? 'ر.س' : 'SAR';
 
   // 1. العناوين العامة والتعريفية (Brand & Header)
-  static String get appName => isArabic ? 'العالمية للرعاية المنزلية' : 'Alalameya Home Care';
-  static String get appFullName => isArabic ? 'العالمية للرعاية المنزلية المتكاملة' : 'Alalameya Integrated Home Care';
-  static String get hospitalTitle => isArabic ? 'العالمية للرعاية المنزلية' : 'Alalameya Home Care';
+  static String get appName => isArabic ? 'عناية للرعاية المنزلية' : 'Enaya Home Care';
+  static String get appFullName => isArabic ? 'عناية للرعاية المنزلية المتكاملة' : 'Enaya Integrated Home Care';
+  static String get hospitalTitle => isArabic ? 'عناية للرعاية المنزلية' : 'Enaya Home Care';
   static String get outpatientSub => isArabic ? 'التمريض والعلاج الطبيعي والمرافق بالمنزل' : 'Home Nursing, Physio & Caregiver';
   static String get rehabSub => isArabic ? 'الرعاية المنزلية والتأهيل الحركي' : 'Home Care & Mobility Rehab';
 
@@ -28,7 +28,7 @@ class AppStrings {
   static String get logout => isArabic ? 'تسجيل الخروج' : 'Logout';
   static String get logoutConfirm => isArabic ? 'هل أنت متأكد من رغبتك في تسجيل الخروج؟' : 'Are you sure you want to logout?';
   static String get encryptedBadge => isArabic ? 'مشفر ومحمي 256-bit' : '256-bit Encrypted & Secure';
-  static String get loginWelcomeTitle => isArabic ? 'أهلاً بك في العالمية للرعاية المنزلية' : 'Welcome to Alalameya Home Care';
+  static String get loginWelcomeTitle => isArabic ? 'أهلاً بك في عناية للرعاية المنزلية' : 'Welcome to Enaya Home Care';
   static String get loginWelcomeSub => isArabic ? 'بوابتك الطبية للتمريض، العلاج الطبيعي، المرافق والطبيب بالمنزل' : 'Your Gateway for Home Nursing, Physio, Caregiver & Home Doctor';
   static String get quickLoginMobile => isArabic ? 'الدخول السريع برقم الجوال' : 'Quick Mobile Login';
   static String get secureVerificationBadge => isArabic ? 'تحقق آمن' : 'Secure Verification';
@@ -62,7 +62,7 @@ class AppStrings {
   // 3. إعدادات الخادم والشبكة (Server & Network)
   static String get serverSettingsTooltip => isArabic ? 'إعدادات الاتصال بالخادم' : 'Server Connection Settings';
   static String get serverSettingsTitle => isArabic ? 'إعدادات الاتصال بالخادم' : 'Server Connection Settings';
-  static String get odooBaseUrl => isArabic ? 'عنوان خادم العالمية للرعاية المنزلية (Server URL):' : 'Home Care Server URL:';
+  static String get odooBaseUrl => isArabic ? 'عنوان خادم عناية للرعاية المنزلية (Server URL):' : 'Home Care Server URL:';
   static String get quickPresets => isArabic ? 'خيارات سريعة:' : 'Quick Presets:';
   static String get presetWifi => isArabic ? 'Wi-Fi محلي (172.16.1.27)' : 'Local Wi-Fi (172.16.1.27)';
   static String get presetUsb => isArabic ? 'USB (127.0.0.1)' : 'USB (127.0.0.1)';
@@ -125,9 +125,9 @@ class AppStrings {
   static String get samaCompliance => isArabic ? 'جميع المعاملات المالية متوافقة مع متطلبات البنك المركزي السعودي ومعايير الأمان المالي' : 'Compliant with Saudi Central Bank (SAMA) financial security standards';
   static String get cashierInstructionsTitle => isArabic ? 'السداد المكتبي والتحويل البنكي الرسمي' : 'Cashier & Bank Transfer';
   static String get cashierInstructionsBody => isArabic
-      ? 'يمكنك أيضاً سداد الفواتير عبر أجهزة نقاط البيع (مدى) عند وصول الفريق الميداني، أو عبر التحويل البنكي المعتمد لحساب العالمية للرعاية المنزلية.'
-      : 'You can also pay via Mada POS upon home visit arrival or via official Alalameya Home Care bank transfer.';
-  static String get ibanLabel => isArabic ? 'الحساب البنكي الرسمي للعالمية للرعاية المنزلية (IBAN)' : 'Official Alalameya Home Care IBAN';
+      ? 'يمكنك أيضاً سداد الفواتير عبر أجهزة نقاط البيع (مدى) عند وصول الفريق الميداني، أو عبر التحويل البنكي المعتمد لحساب عناية للرعاية المنزلية.'
+      : 'You can also pay via Mada POS upon home visit arrival or via official Enaya Home Care bank transfer.';
+  static String get ibanLabel => isArabic ? 'الحساب البنكي الرسمي لعناية للرعاية المنزلية (IBAN)' : 'Official Enaya Home Care IBAN';
   static String get copyIban => isArabic ? 'نسخ رقم الآيبان' : 'Copy IBAN';
   static String get ibanCopied => isArabic ? 'تم نسخ رقم الآيبان بنجاح' : 'IBAN copied to clipboard';
   static String get selectPaymentMethod => isArabic ? 'اختر وسيلة الدفع المناسبة' : 'Select Payment Method';
@@ -160,7 +160,7 @@ class AppStrings {
   static String get extendedCareCardSub => isArabic ? 'متابعة الخطة العلاجية والتأهيل' : 'Home Care & Rehab Tracking';
   static String get customerService => isArabic ? 'خدمة العملاء' : 'Customer Care';
   static String get customerServiceSub => isArabic ? 'الدعم والمساعدة' : 'Support & Help';
-  static String get customerServiceDialogTitle => isArabic ? 'العالمية للرعاية المنزلية' : 'Alalameya Home Care';
+  static String get customerServiceDialogTitle => isArabic ? 'عناية للرعاية المنزلية' : 'Enaya Home Care';
   static String get customerServiceDialogBody => isArabic
       ? 'للاستفسار عن خدمات الرعاية المنزلية والباقات يرجى الاتصال على:\n920000000 أو التواصل عبر الواتساب الموحد.'
       : 'For home care services & packages inquiries, please call:\n920000000 or reach us via WhatsApp.';

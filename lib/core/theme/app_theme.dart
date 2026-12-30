@@ -3,7 +3,7 @@ import '../design_system/app_colors.dart';
 import '../design_system/app_spacing.dart';
 import '../design_system/app_typography.dart';
 
-/// نظام السمات الموحّد (Light & Dark Theme) لتطبيق العالمية للرعاية المنزلية
+/// نظام السمات الموحّد (Light & Dark Theme) لتطبيق عناية للرعاية المنزلية
 /// خط محلي واحد (Cairo)، أحجام موحدة، وتباين واضح لكل المكونات الأساسية.
 class AppTheme {
   static const String _font = AppTypography.fontFamilyCairo;

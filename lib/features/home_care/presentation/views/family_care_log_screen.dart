@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -193,7 +194,7 @@ class _FamilyCareLogScreenState extends State<FamilyCareLogScreen> {
           elevation: 0.5,
         ),
         body: _isLoading
-            ? const Center(child: CircularProgressIndicator())
+            ? const EnayaSkeletonList(itemCount: 4, showKpiHeader: true)
             : _errorMessage != null
                 ? EnayaEmptyState.networkError(
                     title: 'تعذر تحميل سجل الرعاية العائلية',

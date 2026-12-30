@@ -19,14 +19,14 @@ class PrescriptionsScreen extends StatelessWidget {
   const PrescriptionsScreen({
     super.key,
     this.patientId = 101,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.isEmbedded = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final resolvedName = patientName.trim().isNotEmpty ? patientName : 'عبدالرحمن الشهري';
+    final resolvedName = patientName.trim().isNotEmpty ? patientName : '';
     final resolvedMrn = patientMrn.trim().isNotEmpty ? patientMrn : 'MRN-2026-9021';
 
     return BlocProvider(

@@ -64,7 +64,7 @@ class ConsultationModel extends ConsultationEntity {
       patientId: json['patient_id'] is int
           ? json['patient_id'] as int
           : int.tryParse('${json['patient_id']}') ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       doctorName: (json['doctor_name'] ?? 'د. خالد عبد الرحمن').toString(),
       doctorSpecialty: (json['doctor_specialty'] ?? 'استشاري الطب الباطني والرعاية المنزلية').toString(),

@@ -41,7 +41,7 @@ class FakePatientFeedbackRepository implements PatientFeedbackRepository {
     return const Right({
       'status': 'success',
       'message':
-          'شكراً لك، تم استلام تقييمك بنجاح وإرساله إلى إدارة الجودة في العالمية للرعاية المنزلية.',
+          'شكراً لك، تم استلام تقييمك بنجاح وإرساله إلى إدارة الجودة في عناية للرعاية المنزلية.',
       'feedback_id': 1201,
       'name': 'FDB/2026/01201',
     });

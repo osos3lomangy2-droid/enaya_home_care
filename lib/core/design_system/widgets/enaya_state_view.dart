@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../app_colors.dart';
 import '../app_spacing.dart';
 import '../app_typography.dart';
+import 'enaya_loaders.dart';
 
 /// شاشة حالات موحّدة (تحميل / فراغ / خطأ) بدون نصوص تقنية أو بيانات مضلّلة
 class EnayaStateView extends StatelessWidget {
@@ -11,6 +12,7 @@ class EnayaStateView extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
   final bool isLoading;
+  final bool useBrandLoader;
 
   const EnayaStateView({
     super.key,
@@ -20,12 +22,15 @@ class EnayaStateView extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.isLoading = false,
+    this.useBrandLoader = false,
   });
 
-  const EnayaStateView.loading({super.key})
-      : icon = Icons.hourglass_top_rounded,
+  const EnayaStateView.loading({
+    super.key,
+    this.useBrandLoader = false,
+    this.message,
+  })  : icon = Icons.hourglass_top_rounded,
         title = 'جاري التحميل...',
-        message = null,
         actionLabel = null,
         onAction = null,
         isLoading = true;
@@ -33,9 +38,10 @@ class EnayaStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Center(
-        child: CircularProgressIndicator(color: AppColors.getPrimary(context)),
-      );
+      if (useBrandLoader) {
+        return EnayaBrandLoader(message: message ?? 'جاري التحديث...');
+      }
+      return const EnayaSkeletonList();
     }
 
     final secondary = AppColors.getTextSecondary(context);

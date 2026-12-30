@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
@@ -17,7 +18,7 @@ class PatientTicketsScreen extends StatefulWidget {
   const PatientTicketsScreen({
     super.key,
     this.patientId = 101,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.cubitOverride,
   });
@@ -381,7 +382,7 @@ class _PatientTicketsScreenState extends State<PatientTicketsScreen> {
           builder: (context, state) {
             if (state is PatientTicketsLoading ||
                 state is PatientTicketsInitial) {
-              return const Center(child: CircularProgressIndicator());
+              return const EnayaSkeletonList(itemCount: 4);
             }
 
             if (state is PatientTicketsError) {

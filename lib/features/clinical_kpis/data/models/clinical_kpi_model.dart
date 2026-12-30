@@ -22,7 +22,7 @@ class ClinicalKpiModel extends ClinicalKpiEntity {
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
       reportPeriod: json['report_period']?.toString() ??
-          'الربع الرابع 2026 - العالمية للرعاية المنزلية',
+          'الربع الرابع 2026 - عناية للرعاية المنزلية',
       bedOccupancyRate:
           (json['bed_occupancy_rate'] as num?)?.toDouble() ?? 88.5,
       avgBradenScore: (json['avg_braden_score'] as num?)?.toDouble() ?? 14.2,

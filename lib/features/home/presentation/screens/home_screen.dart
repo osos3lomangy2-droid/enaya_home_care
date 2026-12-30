@@ -4,12 +4,12 @@ import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/app_typography.dart';
 import '../../../../core/localization/app_strings.dart';
+import '../../../../core/network/session_token_store.dart';
 import '../../../../core/theme/app_settings_cubit.dart';
 import '../../../auth/domain/entities/patient_entity.dart';
 import '../../../auth/presentation/screens/login_screen.dart';
-import '../../../appointments/presentation/screens/book_appointment_screen.dart';
-import '../../../appointments/presentation/screens/appointments_screen.dart';
 import '../../../home_care/presentation/views/home_care_booking_screen.dart';
+import '../../../home_care/presentation/views/home_care_catalog_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final PatientEntity patient;
@@ -65,10 +65,12 @@ class _HomeView extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.logout_rounded),
             tooltip: AppStrings.logout,
-            onPressed: () {
-              Navigator.pushReplacement(
-                context,
+            onPressed: () async {
+              await SessionTokenStore.clearSession();
+              if (!context.mounted) return;
+              Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false,
               );
             },
           ),
@@ -161,47 +163,35 @@ class _HomeView extends StatelessWidget {
                 children: [
                   _buildServiceCard(
                     context,
-                    title: AppStrings.bookConsultation,
-                    subtitle: AppStrings.bookConsultationSub,
-                    icon: Icons.calendar_month_rounded,
-                    color: AppColors.primaryTeal,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              BookAppointmentScreen(patient: patient),
-                        ),
-                      );
-                    },
-                  ),
-                  _buildServiceCard(
-                    context,
-                    title: AppStrings.myPrescriptions,
-                    subtitle: AppStrings.myPrescriptionsSub,
-                    icon: Icons.medical_services_rounded,
-                    color: AppColors.primaryTeal,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              AppointmentsScreen(patient: patient),
-                        ),
-                      );
-                    },
-                  ),
-                  _buildServiceCard(
-                    context,
                     title: 'طلب زيارة منزلية',
                     subtitle: 'تمريض، علاج طبيعي، مرافق، طبيب',
                     icon: Icons.home_work_rounded,
-                    color: AppColors.secondaryGreen,
+                    color: AppColors.primaryTeal,
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (_) => HomeCareBookingScreen(
+                            patientId: patient.id,
+                            patientName: patient.name,
+                            patientPhone: patient.phone,
+                            patientMrn: patient.mrn,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  _buildServiceCard(
+                    context,
+                    title: 'كتالوج الخدمات والباقات',
+                    subtitle: 'استعرض جميع خدمات الرعاية المنزلية',
+                    icon: Icons.medical_services_rounded,
+                    color: AppColors.secondaryGreen,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => HomeCareCatalogScreen(
                             patientId: patient.id,
                             patientName: patient.name,
                             patientPhone: patient.phone,

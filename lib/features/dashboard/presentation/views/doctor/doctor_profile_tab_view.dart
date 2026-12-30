@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/design_system/app_colors.dart';
 import '../../../../../core/design_system/app_spacing.dart';
 import '../../../../../core/design_system/widgets/enaya_card.dart';
+import '../../../../../core/network/session_token_store.dart';
 import '../../../../../core/theme/app_settings_cubit.dart';
 import '../../../../auth/domain/entities/hospital_user_entity.dart';
 import '../../../../auth/presentation/screens/login_screen.dart';
@@ -32,12 +33,12 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
           children: [
             Icon(Icons.logout_rounded, color: AppColors.primaryTeal),
             SizedBox(width: 8),
-            Text('تسجيل الخروج', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            Text('تسجيل الخروج', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
           ],
         ),
         content: const Text(
           'هل أنت متأكد من رغبتك في تسجيل الخروج من حساب الطبيب وإنهاء الجلسة الحالية؟',
-          style: TextStyle(fontSize: 14),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.4),
         ),
         actions: [
           TextButton(
@@ -46,8 +47,10 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.primaryTeal),
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(dlgContext);
+              await SessionTokenStore.clearSession();
+              if (!context.mounted) return;
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
                 (route) => false,
@@ -97,8 +100,9 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                         user.name,
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.getHeading(context),
+                          height: 1.35,
                         ),
                       ),
                       const SizedBox(height: 3),
@@ -107,9 +111,10 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                             ? user.specializationLabel
                             : 'استشاري طب المسنين والرعاية المنزلية',
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           color: AppColors.primaryTeal,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w500,
+                          height: 1.4,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -117,7 +122,9 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                         'ترخيص الهيئة السعودية: ${user.licenseNumber.isNotEmpty ? user.licenseNumber : 'SCFHS-14092837'}',
                         style: TextStyle(
                           fontSize: 12,
+                          fontWeight: FontWeight.w400,
                           color: AppColors.getTextSecondary(context),
+                          height: 1.4,
                         ),
                       ),
                     ],
@@ -139,12 +146,14 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                   children: [
                     const Icon(Icons.business_center_rounded, color: AppColors.primaryTeal, size: 20),
                     const SizedBox(width: 8),
-                    Text(
-                      'بيانات الدوام والتغطية الميدانية',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.getHeading(context),
+                    Expanded(
+                      child: Text(
+                        'بيانات الدوام والتغطية الميدانية',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.getHeading(context),
+                        ),
                       ),
                     ),
                   ],
@@ -170,12 +179,14 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                   children: [
                     const Icon(Icons.settings_outlined, color: AppColors.primaryTeal, size: 20),
                     const SizedBox(width: 8),
-                    Text(
-                      'إعدادات التطبيق والمظهر',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.getHeading(context),
+                    Expanded(
+                      child: Text(
+                        'إعدادات التطبيق والمظهر',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.getHeading(context),
+                        ),
                       ),
                     ),
                   ],
@@ -188,7 +199,14 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                     final isDark = settings.themeMode == ThemeMode.dark;
                     return SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('الوضع الداكن (Dark Mode)', style: TextStyle(fontSize: 13)),
+                      title: Text(
+                        'الوضع الداكن (Dark Mode)',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.getTextPrimary(context),
+                        ),
+                      ),
                       secondary: Icon(
                         isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
                         color: AppColors.primaryTeal,
@@ -206,7 +224,14 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                     return ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.translate_rounded, color: AppColors.primaryTeal),
-                      title: const Text('لغة التطبيق', style: TextStyle(fontSize: 13)),
+                      title: Text(
+                        'لغة التطبيق',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.getTextPrimary(context),
+                        ),
+                      ),
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
@@ -215,7 +240,7 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                         ),
                         child: Text(
                           settings.isArabic ? 'العربية' : 'English',
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppColors.primaryTeal),
+                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12, color: AppColors.primaryTeal),
                         ),
                       ),
                       onTap: () => context.read<AppSettingsCubit>().toggleLanguage(),
@@ -226,7 +251,14 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
                 // Notifications Toggle
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('تنبيهات الحالات الحرجة والمواعيد', style: TextStyle(fontSize: 13)),
+                  title: Text(
+                    'تنبيهات الحالات الحرجة والمواعيد',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.getTextPrimary(context),
+                    ),
+                  ),
                   secondary: const Icon(Icons.notifications_active_outlined, color: AppColors.primaryTeal),
                   value: _notificationsEnabled,
                   activeThumbColor: AppColors.primaryTeal,
@@ -249,7 +281,7 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
             icon: const Icon(Icons.logout_rounded),
             label: const Text(
               'تسجيل الخروج من حساب الطبيب',
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             onPressed: () => _confirmLogout(context),
           ),
@@ -262,20 +294,27 @@ class _DoctorProfileTabViewState extends State<DoctorProfileTabView> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, size: 17, color: AppColors.getTextSecondary(context)),
           const SizedBox(width: 8),
           Text(
             '$title: ',
-            style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+              color: AppColors.getTextSecondary(context),
+              height: 1.4,
+            ),
           ),
           Expanded(
             child: Text(
               value,
               style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
                 color: AppColors.getTextPrimary(context),
+                height: 1.4,
               ),
               textAlign: TextAlign.end,
             ),

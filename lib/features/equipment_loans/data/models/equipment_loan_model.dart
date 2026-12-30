@@ -28,7 +28,7 @@ class EquipmentLoanModel extends EquipmentLoanEntity {
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: (json['name'] ?? '').toString(),
       patientId: (json['patient_id'] as num?)?.toInt() ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       equipmentName: (json['equipment_name'] ?? '').toString(),
       equipmentType: (json['equipment_type'] ?? 'oxygen').toString(),

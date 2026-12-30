@@ -1,4 +1,4 @@
-﻿import '../../domain/entities/medical_report_entity.dart';
+import '../../domain/entities/medical_report_entity.dart';
 
 class MedicalReportModel extends MedicalReportEntity {
   const MedicalReportModel({
@@ -44,14 +44,14 @@ class MedicalReportModel extends MedicalReportEntity {
       reportNumber: json['report_number'] ?? '',
       title: json['title'] ?? '',
       patientId: json['patient_id'] is int ? json['patient_id'] : int.tryParse(json['patient_id']?.toString() ?? '0') ?? 0,
-      patientName: json['patient_name'] ?? 'عبدالرحمن الشهري',
+      patientName: json['patient_name'] ?? '',
       patientMrn: json['patient_mrn'] ?? 'MRN-2026-9021',
       doctorId: json['doctor_id'] is int ? json['doctor_id'] : null,
       doctorName: json['doctor_name'] ?? 'د. خالد عبد الرحمن',
       reportType: reportType,
       reportTypeLabel: json['report_type_label'] ?? reportType.labelAr,
       date: parsedDate,
-      laboratoryName: json['laboratory_name'] ?? 'مختبر العالمية للرعاية المنزلية المركزي',
+      laboratoryName: json['laboratory_name'] ?? 'مختبر عناية للرعاية المنزلية المركزي',
       state: json['state'] ?? 'confirmed',
       resultValue: json['result_value'] ?? '',
       normalRange: json['normal_range'] ?? '',

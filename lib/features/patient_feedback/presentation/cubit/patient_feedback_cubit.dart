@@ -52,7 +52,7 @@ class PatientFeedbackCubit extends Cubit<PatientFeedbackState> {
       (data) => emit(current.copyWith(
         isSubmitting: false,
         successMessage: (data['message'] ??
-                'شكراً لك، تم استلام تقييمك بنجاح وإرساله إلى إدارة الجودة في العالمية للرعاية المنزلية.')
+                'شكراً لك، تم استلام تقييمك بنجاح وإرساله إلى إدارة الجودة في عناية للرعاية المنزلية.')
             .toString(),
         referenceCode: (data['name'] ?? 'FDB/2026/01201').toString(),
       )),

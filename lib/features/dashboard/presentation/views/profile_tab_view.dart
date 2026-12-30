@@ -179,7 +179,7 @@ class ProfileTabView extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'جميع البيانات الطبية والزيارات المنزلية مؤمنة ومحفوظة في قاعدة بيانات العالمية للرعاية المنزلية.',
+                        'جميع البيانات الطبية والزيارات المنزلية مؤمنة ومحفوظة في قاعدة بيانات عناية للرعاية المنزلية.',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.getTextSecondary(context),

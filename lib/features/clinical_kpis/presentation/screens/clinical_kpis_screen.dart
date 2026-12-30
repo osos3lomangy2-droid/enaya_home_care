@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -15,7 +15,7 @@ class ClinicalKpisScreen extends StatefulWidget {
 
   const ClinicalKpisScreen({
     super.key,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.cubitOverride,
   });
@@ -51,7 +51,7 @@ class _ClinicalKpisScreenState extends State<ClinicalKpisScreen> {
 
   void _openPublishBottomSheet() {
     final periodController =
-        TextEditingController(text: 'الربع الأول 2027 - العالمية للرعاية المنزلية');
+        TextEditingController(text: 'الربع الأول 2027 - عناية للرعاية المنزلية');
     final occupancyController = TextEditingController(text: '91.0');
     final notesController = TextEditingController();
 

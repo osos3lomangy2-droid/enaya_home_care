@@ -10,10 +10,10 @@ import '../../../../../core/network/api_endpoints.dart';
 import '../../../../auth/domain/entities/hospital_user_entity.dart';
 import '../../../../home_care/domain/models/home_care_visit_model.dart';
 import '../../../../home_care/presentation/views/field/field_trip_screen.dart';
-import '../../../../clinical_alerts/presentation/views/clinical_alerts_screen.dart';
-import '../../../../home_lab/presentation/views/home_lab_screen.dart';
-import '../../../../rehab_sessions/presentation/screens/rehab_sessions_screen.dart';
-import '../../../../care_plans/presentation/views/care_plan_screen.dart';
+import '../../../../home_care/presentation/widgets/digital_staff_id_card.dart';
+import '../../../../home_care/presentation/widgets/field_safety_sos_bar.dart';
+import '../../../../home_care/presentation/widgets/nurse_kit_consume_card.dart';
+import '../../../../visit_closure/presentation/views/visit_closure_screen.dart';
 
 class NurseOverviewTabView extends StatefulWidget {
   final HospitalUserEntity user;
@@ -562,37 +562,87 @@ class _NurseOverviewTabViewState extends State<NurseOverviewTabView> {
   }
 
   Widget _buildNurseClinicalToolsSection(BuildContext context) {
+    final activeVisitId = _visits.isNotEmpty && _visits.first is Map
+        ? ((_visits.first['id'] as num?)?.toInt() ?? 0)
+        : 0;
     final tools = [
       (
-        title: 'التنبيهات الطبية',
-        icon: Icons.notification_important_outlined,
-        color: AppColors.vitalCritical,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const ClinicalAlertsScreen(patientId: 1)),
-        ),
-      ),
-      (
-        title: 'سحب التحاليل المنزلية',
-        icon: Icons.biotech_outlined,
-        color: AppColors.primaryTeal,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const HomeLabScreen(patientId: 1, patientName: 'مريض الرعاية المنزلية', patientMrn: 'MRN/HC/001')),
-        ),
-      ),
-      (
-        title: 'خطة الرعاية المنزلية',
-        icon: Icons.event_note_outlined,
+        title: 'إغلاق الزيارة والتوقيع',
+        icon: Icons.draw_rounded,
         color: AppColors.accentEmerald,
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const CarePlanScreen(patientId: 1, patientName: 'مريض الرعاية المنزلية')),
+          MaterialPageRoute(
+            builder: (_) => VisitClosureScreen(
+              patientId: widget.user.id,
+              patientName: widget.user.name,
+              patientMrn: '',
+              patientPhone: widget.user.phone,
+            ),
+          ),
         ),
       ),
       (
-        title: 'جلسات التأهيل والعلاج الطبيعي',
-        icon: Icons.accessibility_new_rounded,
+        title: 'عُدّة التمريض والمستهلكات',
+        icon: Icons.medical_services_outlined,
         color: AppColors.primaryTeal,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const RehabSessionsScreen(patientId: 1, patientName: 'مريض الرعاية المنزلية', patientMrn: 'MRN/HC/001')),
+        onTap: () => showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: AppColors.getSurface(context),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          builder: (_) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: SingleChildScrollView(
+                child: NurseKitConsumeCard(visitId: activeVisitId),
+              ),
+            ),
+          ),
+        ),
+      ),
+      (
+        title: 'مؤشر NEWS2 واستغاثة SOS',
+        icon: Icons.sos_rounded,
+        color: AppColors.vitalCritical,
+        onTap: () => showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: AppColors.getSurface(context),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          builder: (_) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: SingleChildScrollView(
+                child: FieldSafetySosBar(
+                  visitId: activeVisitId,
+                  staffName: widget.user.name,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      (
+        title: 'الهوية الرقمية للكادر',
+        icon: Icons.badge_rounded,
+        color: AppColors.headingPetrol,
+        onTap: () => showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: AppColors.getSurface(context),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          builder: (_) => const SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(AppSpacing.md),
+              child: SingleChildScrollView(child: DigitalStaffIdCard()),
+            ),
+          ),
         ),
       ),
     ];

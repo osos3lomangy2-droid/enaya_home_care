@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
@@ -463,7 +464,7 @@ class _HomeLabBody extends StatelessWidget {
           },
           builder: (context, state) {
             if (state is HomeLabLoading || state is HomeLabInitial) {
-              return const Center(child: CircularProgressIndicator());
+              return const EnayaSkeletonList(itemCount: 4);
             }
 
             if (state is HomeLabError) {

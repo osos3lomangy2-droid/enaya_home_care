@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -167,7 +168,7 @@ class _ZatcaInvoiceScreenState extends State<ZatcaInvoiceScreen> {
           elevation: 0.5,
         ),
         body: _isLoading
-            ? const Center(child: CircularProgressIndicator())
+            ? const EnayaBrandLoader(message: 'جاري تجهيز الفاتورة الضريبية...')
             : _errorMessage != null
                 ? EnayaEmptyState.networkError(
                     title: 'تعذر تحميل الفاتورة الضريبية',
@@ -202,7 +203,7 @@ class _ZatcaInvoiceScreenState extends State<ZatcaInvoiceScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'شركة العالمية للرعاية المنزلية',
+                            'شركة عناية للرعاية المنزلية',
                             style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.headingPetrol),
                           ),
                           const SizedBox(height: 2),

@@ -21,12 +21,12 @@ void main() {
 
   test('AppStrings.setLocale(false) switches tr() and currencyLabel to English', () {
     expect(AppStrings.currencyLabel, 'ر.س');
-    expect(AppStrings.tr('العالمية للرعاية المنزلية', 'Alalameya Home Care'), 'العالمية للرعاية المنزلية');
+    expect(AppStrings.tr('عناية للرعاية المنزلية', 'Enaya Home Care'), 'عناية للرعاية المنزلية');
 
     AppStrings.setLocale(false);
 
     expect(AppStrings.currencyLabel, 'SAR');
-    expect(AppStrings.tr('العالمية للرعاية المنزلية', 'Alalameya Home Care'), 'Alalameya Home Care');
+    expect(AppStrings.tr('عناية للرعاية المنزلية', 'Enaya Home Care'), 'Enaya Home Care');
   });
 
   testWidgets('AppSettingsCubit.toggleLanguage switches isArabic and TextDirection between rtl and ltr', (

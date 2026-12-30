@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/design_system/app_colors.dart';
@@ -578,7 +579,7 @@ class _HomeCareCatalogScreenState extends State<HomeCareCatalogScreen>
                         ? const SizedBox(
                             width: 20,
                             height: 20,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                            child: EnayaInlineSpinner(size: 18, color: Colors.white),
                           )
                         : const Text('تأكيد الاشتراك وتفعيل الباقة', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
                   ),

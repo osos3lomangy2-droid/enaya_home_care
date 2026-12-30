@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
@@ -36,7 +37,7 @@ class _CarePackagesScreenState extends State<CarePackagesScreen> {
 
   String get _resolvedName {
     final raw = widget.patientName?.trim() ?? '';
-    return raw.isEmpty ? 'عبدالرحمن الشهري' : raw;
+    return raw.isEmpty ? '' : raw;
   }
 
   String get _resolvedMrn {
@@ -120,9 +121,7 @@ class _CarePackagesScreenState extends State<CarePackagesScreen> {
             },
             builder: (context, state) {
               if (state is CarePackagesLoading || state is CarePackagesInitial) {
-                return const Center(
-                  child: CircularProgressIndicator(color: AppColors.primaryTeal),
-                );
+                return const EnayaSkeletonList(itemCount: 4, showKpiHeader: true);
               }
 
               if (state is CarePackagesError) {

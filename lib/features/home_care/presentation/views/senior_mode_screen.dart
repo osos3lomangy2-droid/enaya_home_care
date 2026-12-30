@@ -66,7 +66,7 @@ class SeniorModeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'اختر الخدمة المطلوبة بضغطة واحدة واضحة — فريق العالمية للرعاية المنزلية بخدمتك في منزلك.',
+                        'اختر الخدمة المطلوبة بضغطة واحدة واضحة — فريق عناية للرعاية المنزلية بخدمتك في منزلك.',
                         style: TextStyle(
                           fontSize: 18,
                           height: 1.5,

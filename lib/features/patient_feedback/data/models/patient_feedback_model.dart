@@ -16,7 +16,7 @@ class PatientFeedbackModel extends PatientFeedbackEntity {
     return PatientFeedbackModel(
       id: (json['id'] as num?)?.toInt() ?? 0,
       patientId: (json['patient_id'] as num?)?.toInt() ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       feedbackTarget: (json['feedback_target'] ?? 'home_care').toString(),
       serviceTitle: (json['service_title'] ?? 'زيارة الرعاية المنزلية للعناية بالجروح').toString(),

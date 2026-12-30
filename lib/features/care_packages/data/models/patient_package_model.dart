@@ -52,7 +52,7 @@ class PatientPackageModel extends PatientPackageEntity {
       patientId: json['patient_id'] is int
           ? json['patient_id'] as int
           : int.tryParse('${json['patient_id']}') ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       packageId: json['package_id'] is int
           ? json['package_id'] as int

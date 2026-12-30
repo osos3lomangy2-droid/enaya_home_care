@@ -32,7 +32,7 @@ class ConsultationsCubit extends Cubit<ConsultationsState> {
 
   Future<void> sendMessage({
     required String content,
-    String senderName = 'عبدالرحمن الشهري',
+    String senderName = '',
   }) async {
     final trimmed = content.trim();
     if (trimmed.isEmpty) return;

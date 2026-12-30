@@ -84,8 +84,8 @@ class EnayaHospitalApp extends StatelessWidget {
         builder: (context, state) {
           return MaterialApp(
             title: state.isArabic
-                ? 'العالمية للرعاية المنزلية'
-                : 'Alalameya Home Care',
+                ? 'عناية للرعاية المنزلية'
+                : 'Enaya Home Care',
             debugShowCheckedModeBanner: false,
             locale: state.isArabic ? const Locale('ar') : const Locale('en'),
             supportedLocales: const [Locale('ar'), Locale('en')],

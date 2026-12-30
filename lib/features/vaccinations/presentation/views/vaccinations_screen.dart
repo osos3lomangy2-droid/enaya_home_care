@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -18,14 +18,14 @@ class VaccinationsScreen extends StatelessWidget {
   const VaccinationsScreen({
     super.key,
     this.patientId = 101,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.isEmbedded = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final resolvedName = patientName.trim().isNotEmpty ? patientName : 'عبدالرحمن الشهري';
+    final resolvedName = patientName.trim().isNotEmpty ? patientName : '';
     final resolvedMrn = patientMrn.trim().isNotEmpty ? patientMrn : 'MRN-2026-9021';
 
     return BlocProvider(

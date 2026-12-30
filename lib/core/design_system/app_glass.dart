@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
-/// نظام ومحددات الجلاس (Glassmorphism Tokens) لالعالمية للرعاية المنزلية
+/// نظام ومحددات الجلاس (Glassmorphism Tokens) لعناية للرعاية المنزلية
 /// يُستخدم حصراً في: شريط التنقل السفلي، بطاقة الترحيب، كبسولة المساعد، والـ AppBar عند التمرير
 /// مع حظر وضعه تحت كروت القراءة السريرية أو أزرار الإجراء الأساسية مباشرة
 class AppGlass {
@@ -85,7 +85,7 @@ class AppGlass {
     );
   }
 
-  /// بطاقة هيرو زجاجية فاخرة بتدرج هوية العالمية (Deep Petrol -> Primary Teal)
+  /// بطاقة هيرو زجاجية فاخرة بتدرج هوية عناية (Deep Petrol -> Primary Teal)
   static Widget heroCard({
     required BuildContext context,
     required Widget child,

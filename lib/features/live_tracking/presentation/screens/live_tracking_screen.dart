@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/di/injection_container.dart';
@@ -85,9 +86,7 @@ class _LiveTrackingViewState extends State<_LiveTrackingView>
       body: BlocBuilder<LiveTrackingCubit, LiveTrackingState>(
         builder: (context, state) {
           if (state is LiveTrackingLoading) {
-            return const Center(
-              child: CircularProgressIndicator(color: AppColors.primaryTeal),
-            );
+            return const EnayaBrandLoader(message: 'جاري تحديد موقع الفريق الطبي...');
           }
 
           if (state is LiveTrackingError) {
@@ -408,7 +407,7 @@ class _LiveTrackingViewState extends State<_LiveTrackingView>
                   runSpacing: 4,
                   children: [
                     const Text(
-                      'العالمية للرعاية المنزلية',
+                      'عناية للرعاية المنزلية',
                       style: TextStyle(
                         fontFamily: 'Cairo',
                         fontSize: 12,

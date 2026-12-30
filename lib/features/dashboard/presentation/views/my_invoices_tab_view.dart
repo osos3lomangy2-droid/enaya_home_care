@@ -87,7 +87,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             'سداد الفاتورة $_pendingInvoiceNo',
                             style: TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.getHeading(context),
                             ),
                           ),
@@ -96,7 +96,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             _pendingService,
                             style: TextStyle(
                               fontSize: 13,
+                              fontWeight: FontWeight.w400,
                               color: AppColors.getTextSecondary(context),
+                              height: 1.4,
                             ),
                           ),
                         ],
@@ -125,7 +127,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           'المبلغ الإجمالي للدفع:',
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.getHeading(context),
                           ),
                         ),
@@ -135,7 +137,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                               _pendingAmount.toStringAsFixed(2),
                               style: TextStyle(
                                 fontSize: 22,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.getPrimary(context),
                                 fontFeatures: const [FontFeature.tabularFigures()],
                               ),
@@ -145,7 +147,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                               AppStrings.currencySar,
                               style: TextStyle(
                                 fontSize: 13,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w500,
                                 color: AppColors.getPrimary(context),
                               ),
                             ),
@@ -160,8 +162,8 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                   Text(
                     AppStrings.selectPaymentMethod,
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.getHeading(context),
                     ),
                   ),
@@ -198,7 +200,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                     context: context,
                     id: 'transfer',
                     title: 'التحويل البنكي المباشر (IBAN)',
-                    subtitle: 'إشعار تحويل لحساب العالمية للرعاية المنزلية الرسمي',
+                    subtitle: 'إشعار تحويل لحساب عناية للرعاية المنزلية الرسمي',
                     iconText: 'IBAN',
                     iconBg: AppColors.getPrimaryLight(context),
                     iconColor: AppColors.getPrimary(context),
@@ -314,7 +316,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                   iconText,
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: iconColor,
                   ),
                 ),
@@ -332,7 +334,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           title,
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: isComingSoon
                                 ? AppColors.getTextSecondary(context)
                                 : AppColors.getHeading(context),
@@ -353,7 +355,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             'قريباً',
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w500,
                               color: Colors.white,
                             ),
                           ),
@@ -366,7 +368,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                     subtitle,
                     style: TextStyle(
                       fontSize: 13,
+                      fontWeight: FontWeight.w400,
                       color: AppColors.getTextSecondary(context),
+                      height: 1.4,
                     ),
                   ),
                 ],
@@ -415,7 +419,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
               AppStrings.paymentSuccessful,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 color: AppColors.getHeading(context),
               ),
             ),
@@ -423,7 +427,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
               AppStrings.receiptTitle,
               style: TextStyle(
                 fontSize: 12,
+                fontWeight: FontWeight.w400,
                 color: AppColors.getTextSecondary(context),
+                height: 1.4,
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -481,11 +487,21 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
       children: [
         Text(
           label,
-          style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: AppColors.getTextSecondary(context),
+            height: 1.4,
+          ),
         ),
         Text(
           value,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.getHeading(context)),
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+            color: AppColors.getTextPrimary(context),
+            height: 1.4,
+          ),
         ),
       ],
     );
@@ -535,8 +551,8 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           Text(
                             AppStrings.invoicesSummary,
                             style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.getHeading(context),
                             ),
                           ),
@@ -555,7 +571,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           'الرعاية المنزلية',
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.getPrimary(context),
                           ),
                         ),
@@ -578,19 +594,21 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             ? TextSpan(
                                 style: TextStyle(
                                   fontSize: 12,
+                                  fontWeight: FontWeight.w400,
                                   color: AppColors.getTextPrimary(context),
                                   fontFamily: 'Cairo',
+                                  height: 1.4,
                                 ),
                                 children: [
                                   TextSpan(
                                     text: 'المريض: ${widget.patient.name}  |  ',
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    style: const TextStyle(fontWeight: FontWeight.w500),
                                   ),
                                   const TextSpan(text: 'رقم الملف: '),
                                   TextSpan(
                                     text: widget.patient.mrn,
                                     style: TextStyle(
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color: AppColors.getPrimary(context),
                                     ),
                                   ),
@@ -599,18 +617,20 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             : TextSpan(
                                 style: TextStyle(
                                   fontSize: 12,
+                                  fontWeight: FontWeight.w400,
                                   color: AppColors.getTextPrimary(context),
                                   fontFamily: 'Cairo',
+                                  height: 1.4,
                                 ),
                                 children: [
                                   TextSpan(
                                     text: 'Patient: ${widget.patient.name}  |  MRN: ',
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    style: const TextStyle(fontWeight: FontWeight.w500),
                                   ),
                                   TextSpan(
                                     text: widget.patient.mrn,
                                     style: TextStyle(
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color: AppColors.getPrimary(context),
                                     ),
                                   ),
@@ -659,8 +679,8 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.getHeading(context),
                                   ),
                                 ),
@@ -681,7 +701,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                               AppStrings.newInvoice,
                               style: const TextStyle(
                                 fontSize: 12,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w500,
                                 color: Colors.white,
                               ),
                             ),
@@ -700,6 +720,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           AppStrings.totalDue,
                           style: TextStyle(
                             fontSize: 12,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.getTextSecondary(context),
                           ),
                         ),
@@ -715,8 +736,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                 _pendingAmount.toStringAsFixed(2),
                                 style: TextStyle(
                                   fontSize: 22,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.getHeading(context),
+                                  fontFeatures: const [FontFeature.tabularFigures()],
                                 ),
                               ),
                               const SizedBox(width: 6),
@@ -724,7 +746,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                 AppStrings.currencySar,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.getPrimary(context),
                                 ),
                               ),
@@ -752,7 +774,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                 children: [
                                   Text(
                                     AppStrings.dueDate,
-                                    style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.getTextSecondary(context)),
                                   ),
                                   FittedBox(
                                     fit: BoxFit.scaleDown,
@@ -765,7 +787,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                           _pendingDueDate,
                                           style: const TextStyle(
                                             fontSize: 12,
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w500,
                                             color: AppColors.vitalCritical,
                                           ),
                                         ),
@@ -780,7 +802,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                 children: [
                                   Text(
                                     AppStrings.statement,
-                                    style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.getTextSecondary(context)),
                                   ),
                                   const SizedBox(width: 6),
                                   Expanded(
@@ -788,8 +810,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                       _pendingService,
                                       style: TextStyle(
                                         fontSize: 12,
-                                        fontWeight: FontWeight.w700,
+                                        fontWeight: FontWeight.w400,
                                         color: AppColors.getTextPrimary(context),
+                                        height: 1.4,
                                       ),
                                     ),
                                   ),
@@ -804,7 +827,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                 children: [
                                   Text(
                                     AppStrings.invoiceReference,
-                                    style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.getTextSecondary(context)),
                                   ),
                                   FittedBox(
                                     fit: BoxFit.scaleDown,
@@ -812,7 +835,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                                       _pendingInvoiceNo,
                                       style: TextStyle(
                                         fontSize: 12,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w500,
                                         color: AppColors.getPrimary(context),
                                         fontFeatures: const [FontFeature.tabularFigures()],
                                       ),
@@ -861,6 +884,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 12,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.getTextSecondary(context),
                           ),
                         ),
@@ -874,7 +898,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             '0.00',
                             style: TextStyle(
                               fontSize: 22,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.vitalNormal,
                               fontFeatures: [FontFeature.tabularFigures()],
                             ),
@@ -884,7 +908,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                             AppStrings.currencySar,
                             style: const TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w500,
                               color: AppColors.vitalNormal,
                             ),
                           ),
@@ -906,7 +930,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           AppStrings.noInvoicesDue,
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.getTextPrimary(context),
                             height: 1.4,
                           ),
@@ -948,8 +972,8 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           Text(
                             AppStrings.cashierInstructionsTitle,
                             style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.getHeading(context),
                             ),
                           ),
@@ -968,7 +992,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                           'فيزا • مدى • نقداً',
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.getPrimary(context),
                           ),
                         ),
@@ -981,6 +1005,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                   'تُسَدَّد جميع الزيارات مسبقاً بالبطاقة أو نقداً قبل بدء الخدمة، ويصلك إيصال ضريبي فوري (ZATCA) لراحتك واطمئنانك.',
                   style: TextStyle(
                     fontSize: 13,
+                    fontWeight: FontWeight.w400,
                     color: AppColors.getTextSecondary(context),
                     height: 1.4,
                   ),
@@ -1037,7 +1062,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                     '${_paidInvoices.length} مسددة',
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.getPrimary(context),
                     ),
                   ),
@@ -1086,7 +1111,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                 invoiceNumber,
                 style: TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.getPrimary(context),
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
@@ -1106,7 +1131,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                       'مسددة',
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.vitalNormal,
                       ),
                     ),
@@ -1121,9 +1146,10 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
               color: AppColors.getTextPrimary(context),
+              height: 1.4,
             ),
           ),
           const SizedBox(height: 4),
@@ -1137,7 +1163,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
+                    fontWeight: FontWeight.w400,
                     color: AppColors.getTextSecondary(context),
+                    height: 1.4,
                   ),
                 ),
               ),
@@ -1148,8 +1176,9 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
                   amount,
                   style: TextStyle(
                     fontSize: 13,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.getTextPrimary(context),
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
@@ -1169,7 +1198,7 @@ class _MyInvoicesTabViewState extends State<MyInvoicesTabView> {
               icon: const Icon(Icons.picture_as_pdf_rounded, size: 16),
               label: Text(
                 AppStrings.downloadPdf,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
               ),
             ),
           ),

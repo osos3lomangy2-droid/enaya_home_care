@@ -14,7 +14,7 @@ void main() {
     await sl.reset();
   });
 
-  testWidgets('Alalameya Home Care smoke test', (WidgetTester tester) async {
+  testWidgets('Enaya Home Care smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const EnayaHospitalApp());
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(MaterialApp), findsOneWidget);

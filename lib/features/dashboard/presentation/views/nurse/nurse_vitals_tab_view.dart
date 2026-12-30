@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -435,12 +436,7 @@ class _NurseVitalsTabViewState extends State<NurseVitalsTabView> {
 
           // Vitals Feed Cards
           if (_isLoading)
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.all(AppSpacing.xl),
-                child: CircularProgressIndicator(),
-              ),
-            )
+            const EnayaSkeletonList(itemCount: 3, shrinkWrap: true, padding: EdgeInsets.zero)
           else if (_recordedVitalsLog.isEmpty)
             Container(
               padding: const EdgeInsets.all(AppSpacing.xl),

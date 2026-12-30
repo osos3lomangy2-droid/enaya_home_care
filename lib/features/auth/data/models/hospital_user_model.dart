@@ -59,6 +59,7 @@ class HospitalUserModel extends HospitalUserEntity {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'id': id,

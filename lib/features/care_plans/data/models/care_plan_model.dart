@@ -25,7 +25,7 @@ class CarePlanModel extends CarePlanEntity {
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: (json['name'] ?? 'CP/2026/01301').toString(),
       patientId: (json['patient_id'] as num?)?.toInt() ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       doctorName: (json['doctor_name'] ?? 'د. فهد العتيبي').toString(),
       therapistName: (json['therapist_name'] ?? 'أ. سارة المنصور').toString(),

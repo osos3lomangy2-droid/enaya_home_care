@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/widgets/enaya_loaders.dart';
 import '../../../../core/network/api_endpoints.dart';
+import '../../../../core/network/session_token_store.dart';
 
 /// Field Safety Governance widget:
 /// - Computes & displays live NEWS2 Early Warning Risk score from visit vitals
@@ -31,6 +33,8 @@ class FieldSafetySosBar extends StatefulWidget {
 
 class _FieldSafetySosBarState extends State<FieldSafetySosBar> {
   bool _sosSent = false;
+  bool _sending = false;
+  String? _sosError;
 
   int _computeLocalNews2() {
     int score = 0;
@@ -104,32 +108,70 @@ class _FieldSafetySosBarState extends State<FieldSafetySosBar> {
     );
     if (confirm != true) return;
 
-    String msg = 'تم إرسال نداء الطوارئ (SOS) وموقعك GPS لغرفة العمليات بنجاح';
+    setState(() {
+      _sending = true;
+      _sosError = null;
+    });
+
     try {
+      final headers = await SessionTokenStore.authHeaders();
+      final body = <String, dynamic>{
+        'staff_name': widget.staffName,
+        'lat': 24.7136,
+        'lng': 46.6753,
+      };
+      if (widget.visitId > 0) {
+        body['visit_id'] = widget.visitId;
+      }
       final res = await http
           .post(
             Uri.parse(ApiEndpoints.homeCareFieldSos),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({
-              'visit_id': widget.visitId,
-              'staff_name': widget.staffName,
-              'lat': 24.7136,
-              'lng': 46.6753,
-            }),
+            headers: headers,
+            body: jsonEncode(body),
           )
-          .timeout(const Duration(seconds: 4));
-      if (res.statusCode == 200 || res.statusCode == 201) {
-        final decoded = jsonDecode(res.body) as Map<String, dynamic>;
-        if (decoded['message'] != null) msg = decoded['message'].toString();
+          .timeout(const Duration(seconds: 8));
+      final decoded = jsonDecode(res.body) as Map<String, dynamic>;
+      if ((res.statusCode == 200 || res.statusCode == 201) && decoded['ok'] != false) {
+        final msg = (decoded['message'] ?? 'تم إرسال نداء الطوارئ (SOS) وموقعك GPS لغرفة العمليات بنجاح').toString();
+        if (!mounted) return;
+        setState(() {
+          _sending = false;
+          _sosSent = true;
+          _sosError = null;
+        });
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(content: Text(msg), backgroundColor: AppColors.headingPetrol),
+          );
+      } else {
+        final errMsg = (decoded['error'] ?? decoded['message'] ?? 'تعذر إرسال نداء الطوارئ للخادم.').toString();
+        if (!mounted) return;
+        setState(() {
+          _sending = false;
+          _sosSent = false;
+          _sosError = errMsg;
+        });
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(content: Text(errMsg), backgroundColor: AppColors.errorRed),
+          );
       }
-    } catch (_) {}
-    if (!mounted) return;
-    setState(() => _sosSent = true);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(msg), backgroundColor: AppColors.headingPetrol),
-      );
+    } catch (_) {
+      const errMsg = 'تعذر الاتصال بخادم عناية لإرسال نداء الطوارئ. يرجى الاتصال مباشرة بغرفة العمليات أو 997.';
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _sosSent = false;
+        _sosError = errMsg;
+      });
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(content: Text(errMsg), backgroundColor: AppColors.errorRed),
+        );
+    }
   }
 
   @override
@@ -186,8 +228,13 @@ class _FieldSafetySosBarState extends State<FieldSafetySosBar> {
                       ),
                     ),
                     Text(
-                      _sosSent ? 'تم استلام بلاغ SOS في غرفة العمليات' : 'حماية الممارس الميداني 24/7',
-                      style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+                      _sosSent
+                          ? 'تم استلام بلاغ SOS في غرفة العمليات'
+                          : (_sosError ?? 'حماية الممارس الميداني 24/7'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: _sosError != null ? AppColors.errorRed : AppColors.getTextSecondary(context),
+                      ),
                     ),
                   ],
                 ),
@@ -195,7 +242,7 @@ class _FieldSafetySosBarState extends State<FieldSafetySosBar> {
             ],
           ),
           ElevatedButton.icon(
-            onPressed: _triggerSos,
+            onPressed: _sending ? null : _triggerSos,
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.errorRed,
               foregroundColor: Colors.white,
@@ -204,8 +251,13 @@ class _FieldSafetySosBarState extends State<FieldSafetySosBar> {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
-            icon: const Icon(Icons.sos_rounded, size: 15),
-            label: Text(_sosSent ? 'تم الإرسال' : 'طوارئ SOS', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+            icon: _sending
+                ? const EnayaInlineSpinner(size: 15, color: Colors.white)
+                : const Icon(Icons.sos_rounded, size: 15),
+            label: Text(
+              _sending ? 'جاري الإرسال...' : (_sosSent ? 'تم الإرسال' : 'طوارئ SOS'),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),

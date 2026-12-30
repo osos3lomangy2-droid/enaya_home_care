@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import '../error/exceptions.dart';
 
-/// معالج أخطاء الشبكة والخادم المركزي لتطبيق العالمية للرعاية المنزلية
+/// معالج أخطاء الشبكة والخادم المركزي لتطبيق عناية للرعاية المنزلية
 /// يوحّد التعامل مع انقطاع الإنترنت، انتهاء المهلة، أخطاء 401/403/404/500، وأخطاء تنسيق JSON.
 class ApiErrorHandler {
   static Future<http.Response> safeGet(

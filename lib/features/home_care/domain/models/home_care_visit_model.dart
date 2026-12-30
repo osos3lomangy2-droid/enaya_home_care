@@ -355,7 +355,7 @@ class HomeCareVisitModel extends Equatable {
         visitNumber: 'HC-2026-0412',
         serviceTitle: 'زيارة تمريضية وغيار جروح سكرية متقدمة',
         serviceCategory: 'nursing',
-        patientName: 'عبدالرحمن الشهري',
+        patientName: '',
         patientPhone: '0570108550',
         patientMrn: 'MRN-2026-9021',
         patientAge: 68,

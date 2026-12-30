@@ -1,4 +1,4 @@
-﻿import '../../domain/entities/vaccination_entity.dart';
+import '../../domain/entities/vaccination_entity.dart';
 
 class VaccinationModel extends VaccinationEntity {
   const VaccinationModel({
@@ -41,7 +41,7 @@ class VaccinationModel extends VaccinationEntity {
       patientId: json['patient_id'] is int
           ? json['patient_id'] as int
           : int.tryParse('${json['patient_id']}') ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       vaccineName: (json['vaccine_name'] ?? '').toString(),
       targetDisease: (json['target_disease'] ?? '').toString(),
@@ -50,7 +50,7 @@ class VaccinationModel extends VaccinationEntity {
           : int.tryParse('${json['dose_number']}') ?? 1,
       dateAdministered: (json['date_administered'] ?? '').toString(),
       nextDoseDate: (json['next_dose_date'] ?? '').toString(),
-      administeredBy: (json['administered_by'] ?? 'فريق التطعيم المنزلي - العالمية للرعاية المنزلية').toString(),
+      administeredBy: (json['administered_by'] ?? 'فريق التطعيم المنزلي - عناية للرعاية المنزلية').toString(),
       batchNumber: (json['batch_number'] ?? '').toString(),
       state: state,
       stateLabel: (json['state_label'] ?? defaultStateLabel).toString(),

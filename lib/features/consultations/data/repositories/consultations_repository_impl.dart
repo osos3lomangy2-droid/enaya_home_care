@@ -33,7 +33,7 @@ class ConsultationsRepositoryImpl implements ConsultationsRepository {
     required int consultationId,
     required String content,
     String senderType = 'patient',
-    String senderName = 'عبدالرحمن الشهري',
+    String senderName = '',
   }) async {
     try {
       final msg = await remoteDataSource.sendMessage(

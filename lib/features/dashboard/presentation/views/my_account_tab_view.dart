@@ -76,7 +76,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                       patient.name.isNotEmpty ? patient.name[0] : 'م',
                       style: TextStyle(
                         fontSize: 22,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.getPrimary(context),
                       ),
                     ),
@@ -89,9 +89,10 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                         Text(
                           patient.name,
                           style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.getTextPrimary(context),
+                            height: 1.35,
                           ),
                           maxLines: 2,
                         ),
@@ -113,7 +114,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                                 'MRN: ${patient.mrn}',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.getPrimary(context),
                                   fontFeatures: const [FontFeature.tabularFigures()],
                                 ),
@@ -133,7 +134,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                                   '${AppStrings.bloodGroupLabel}${AppStrings.formatBloodGroup(patient.bloodGroup)}',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                     color: AppColors.getPrimary(context),
                                   ),
                                 ),
@@ -238,7 +239,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                 AppStrings.tabMyInvoices,
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.getTextPrimary(context),
                 ),
               ),
@@ -249,7 +250,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                 ),
                 style: TextStyle(
                   fontSize: 13,
+                  fontWeight: FontWeight.w400,
                   color: AppColors.getTextSecondary(context),
+                  height: 1.4,
                 ),
               ),
               trailing: Icon(
@@ -329,7 +332,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                                         member.name,
                                         style: TextStyle(
                                           fontSize: 14,
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight: FontWeight.w600,
                                           color: AppColors.getTextPrimary(context),
                                         ),
                                       ),
@@ -337,7 +340,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                                         '${member.relationshipLabel} • ${member.age} سنة',
                                         style: TextStyle(
                                           fontSize: 12,
+                                          fontWeight: FontWeight.w400,
                                           color: AppColors.getTextSecondary(context),
+                                          height: 1.4,
                                         ),
                                       ),
                                     ],
@@ -391,7 +396,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                         AppStrings.themeTitle,
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.getTextPrimary(context),
                         ),
                       ),
@@ -399,7 +404,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                         isDark ? AppStrings.themeDark : AppStrings.themeLight,
                         style: TextStyle(
                           fontSize: 13,
+                          fontWeight: FontWeight.w400,
                           color: AppColors.getTextSecondary(context),
+                          height: 1.4,
                         ),
                       ),
                       trailing: Switch.adaptive(
@@ -424,7 +431,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                         AppStrings.languageTitle,
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.getTextPrimary(context),
                         ),
                       ),
@@ -432,7 +439,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                         settings.isArabic ? 'اللغة العربية (RTL)' : 'English (LTR)',
                         style: TextStyle(
                           fontSize: 13,
+                          fontWeight: FontWeight.w400,
                           color: AppColors.getTextSecondary(context),
+                          height: 1.4,
                         ),
                       ),
                       trailing: TextButton(
@@ -441,7 +450,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                           settings.isArabic ? 'English' : 'عربي',
                           style: const TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.primaryTeal,
                           ),
                         ),
@@ -461,7 +470,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                     AppStrings.notificationsTitle,
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.getTextPrimary(context),
                     ),
                   ),
@@ -469,7 +478,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                     AppStrings.notificationsSub,
                     style: TextStyle(
                       fontSize: 13,
+                      fontWeight: FontWeight.w400,
                       color: AppColors.getTextSecondary(context),
+                      height: 1.4,
                     ),
                   ),
                   trailing: Switch.adaptive(
@@ -512,7 +523,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                     'الهلال الأحمر (997)',
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.getStatusColor(context, 'critical'),
                     ),
                   ),
@@ -520,7 +531,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                     'اتصال بالهلال الأحمر السعودي في الحالات الطارئة (محمي بتأكيد)',
                     style: TextStyle(
                       fontSize: 13,
+                      fontWeight: FontWeight.w400,
                       color: AppColors.getTextSecondary(context),
+                      height: 1.4,
                     ),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded, size: 20),
@@ -531,7 +544,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                   leading: Icon(Icons.support_agent_rounded, color: AppColors.getPrimary(context)),
                   title: Text(
                     AppStrings.contactHospitalPhone,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.getTextPrimary(context)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.getTextPrimary(context)),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded, size: 20),
                   onTap: () {
@@ -547,7 +560,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                   leading: const Icon(Icons.chat_outlined, color: AppColors.vitalNormal),
                   title: Text(
                     AppStrings.contactHospitalWhatsapp,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.getTextPrimary(context)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.getTextPrimary(context)),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded, size: 20),
                   onTap: () {
@@ -559,14 +572,14 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                   leading: const Icon(Icons.quiz_outlined, color: AppColors.primaryTeal),
                   title: Text(
                     AppStrings.faqTitle,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.getTextPrimary(context)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.getTextPrimary(context)),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded, size: 20),
                   onTap: () {
                     _showInfoModal(
                       context,
                       title: AppStrings.faqTitle,
-                      body: 'توفر العالمية للرعاية المنزلية خدمات التمريض المنزلي، الطبيب المنزلي، العلاج الطبيعي، التحاليل، الأشعة المنزلية، التطعيمات، والفيتامينات الوريدية في راحة منزلك.',
+                      body: 'توفر عناية للرعاية المنزلية خدمات التمريض المنزلي، الطبيب المنزلي، العلاج الطبيعي، التحاليل، الأشعة المنزلية، التطعيمات، والفيتامينات الوريدية في راحة منزلك.',
                     );
                   },
                 ),
@@ -575,7 +588,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                   leading: const Icon(Icons.lock_outline_rounded, color: AppColors.primaryTeal),
                   title: Text(
                     AppStrings.privacyPolicyTitle,
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.getTextPrimary(context)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.getTextPrimary(context)),
                   ),
                   trailing: const Icon(Icons.chevron_left_rounded, size: 20),
                   onTap: () {
@@ -609,8 +622,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                     'الملف الطبي موثق ومتزامن مع السجل الصحي المعتمد',
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.vitalNormal,
+                      height: 1.4,
                     ),
                   ),
                 ),
@@ -652,7 +666,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
                         AppStrings.logout,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.getHeading(context),
                         ),
                       ),
@@ -695,11 +709,11 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
       builder: (dialogCtx) => AlertDialog(
         title: const Text(
           'طلب حذف الحساب نهائياً',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
         content: const Text(
           'سيتم إرسال طلب إغلاق حسابك وحذف بياناتك الشخصية وفق نظام حماية البيانات الشخصية (PDPL) وتسجيل خروجك من التطبيق فوراً. هل ترغب بالمتابعة؟',
-          style: TextStyle(fontSize: 14, height: 1.5),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.5),
         ),
         actions: [
           TextButton(
@@ -734,7 +748,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
       AppLogger.warn('MyAccountTabView', 'Delete account request submission failed', e);
     }
 
-    await SessionTokenStore.clearToken();
+    await SessionTokenStore.clearSession();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -759,8 +773,8 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
             child: Text(
               title,
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
                 color: AppColors.getHeading(context),
               ),
             ),
@@ -789,7 +803,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
               label,
               style: TextStyle(
                 fontSize: 14,
+                fontWeight: FontWeight.w500,
                 color: AppColors.getTextSecondary(context),
+                height: 1.4,
               ),
             ),
           ),
@@ -801,8 +817,9 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
               textAlign: TextAlign.end,
               style: TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w400,
                 color: valueColor ?? AppColors.getTextPrimary(context),
+                height: 1.4,
               ),
             ),
           ),
@@ -819,8 +836,8 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
-        content: Text(body, style: const TextStyle(fontSize: 13, height: 1.5)),
+        title: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        content: Text(body, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w400, height: 1.5)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -844,7 +861,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
             Text(
               AppStrings.logout,
               style: TextStyle(
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: AppColors.getHeading(context),
               ),
@@ -855,6 +872,7 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
           AppStrings.logoutConfirm,
           style: TextStyle(
             fontSize: 14,
+            fontWeight: FontWeight.w400,
             color: AppColors.getTextSecondary(context),
             height: 1.4,
           ),
@@ -873,10 +891,11 @@ class _MyAccountTabViewState extends State<MyAccountTabView> {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(dialogCtx);
-              Navigator.pushAndRemoveUntil(
-                context,
+              await SessionTokenStore.clearSession();
+              if (!context.mounted) return;
+              Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
                 (route) => false,
               );
@@ -984,7 +1003,7 @@ class _LiveActivePackageCardState extends State<_LiveActivePackageCard> {
                       const SizedBox(width: AppSpacing.xs),
                       Text(
                         'باقة الرعاية المنزلية',
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.getHeading(context)),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.getHeading(context)),
                       ),
                     ],
                   ),
@@ -1002,7 +1021,7 @@ class _LiveActivePackageCardState extends State<_LiveActivePackageCard> {
                               : (hasSub ? 'سارية ونشطة' : 'لا يوجد اشتراك')),
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: _hasError
                             ? AppColors.warningAmber
                             : (hasSub ? AppColors.getPrimary(context) : AppColors.getTextSecondary(context)),
@@ -1020,11 +1039,11 @@ class _LiveActivePackageCardState extends State<_LiveActivePackageCard> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('الباقة الحالية', style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context))),
+                          Text('الباقة الحالية', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.getTextSecondary(context))),
                           const SizedBox(height: 2),
                           Text(
                             (sub['package_name'] ?? '').toString(),
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.getTextPrimary(context)),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400, color: AppColors.getTextPrimary(context), height: 1.4),
                           ),
                         ],
                       ),
@@ -1033,11 +1052,11 @@ class _LiveActivePackageCardState extends State<_LiveActivePackageCard> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text('المتبقي', style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context))),
+                        Text('المتبقي', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.getTextSecondary(context))),
                         const SizedBox(height: 2),
                         Text(
                           '${sub['remaining_sessions'] ?? 0} / ${sub['total_sessions'] ?? 0} جلسة',
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.vitalNormal),
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.vitalNormal),
                         ),
                       ],
                     ),
@@ -1046,7 +1065,7 @@ class _LiveActivePackageCardState extends State<_LiveActivePackageCard> {
               else
                 Text(
                   'اضغط هنا لاستعراض باقات العلاج الطبيعي والاشتراك مباشرة.',
-                  style: TextStyle(fontSize: 12, color: AppColors.getTextSecondary(context)),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.getTextSecondary(context), height: 1.4),
                 ),
             ],
           ),

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:enaya_home_care/core/di/injection_container.dart';
-import 'package:enaya_home_care/features/appointments/presentation/screens/book_appointment_screen.dart';
+import 'package:enaya_home_care/features/home_care/presentation/views/home_care_booking_screen.dart';
 import 'package:enaya_home_care/features/family_members/presentation/views/family_members_screen.dart';
 
 void main() {
@@ -171,7 +171,7 @@ void main() {
       await tester.tap(bookBtn);
       await tester.pumpAndSettle();
 
-      expect(find.byType(BookAppointmentScreen), findsOneWidget);
+      expect(find.byType(HomeCareBookingScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

@@ -2,7 +2,7 @@ import '../../../core/design_system/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../app_spacing.dart';
 
-/// تأثير وميض التحميل المخصص لالعالمية للرعاية المنزلية (Shimmer Skeleton)
+/// تأثير وميض التحميل المخصص لعناية للرعاية المنزلية (Shimmer Skeleton)
 /// - تأثير انسيابي ناعم بدون اعتماديات خارجية
 /// - يراعي إمكانية الوصول: يعطل الحركة تلقائياً إذا اختار المستخدم Reduce Motion
 /// - يتكيف مع الوضعين الفاتح والداكن

@@ -116,6 +116,31 @@ class HospitalUserEntity extends Equatable {
     );
   }
 
+  /// Serializes user session payload for persistent login restoration
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'phone': phone,
+      'role': role.name,
+      'email': email,
+      'mrn': mrn,
+      'gender': gender,
+      'age': age,
+      'blood_group': bloodGroup,
+      'is_admitted': isAdmitted,
+      'bed_name': bedName,
+      'specialization': specialization,
+      'specialization_label': specializationLabel,
+      'department': department,
+      'department_label': departmentLabel,
+      'shift': shift,
+      'shift_label': shiftLabel,
+      'license_number': licenseNumber,
+      'assigned_wards': assignedWards,
+    };
+  }
+
   @override
   List<Object?> get props => [
         id,

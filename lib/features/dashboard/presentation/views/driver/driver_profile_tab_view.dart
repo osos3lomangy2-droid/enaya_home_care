@@ -3,6 +3,7 @@ import '../../../../../core/design_system/app_colors.dart';
 import '../../../../../core/design_system/app_spacing.dart';
 import '../../../../../core/design_system/widgets/enaya_card.dart';
 import '../../../../../core/localization/app_strings.dart';
+import '../../../../../core/network/session_token_store.dart';
 import '../../../../auth/domain/entities/hospital_user_entity.dart';
 import '../../../../auth/presentation/screens/login_screen.dart';
 
@@ -26,7 +27,7 @@ class DriverProfileTabView extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               AppStrings.tr('تسجيل الخروج', 'Logout'),
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
             ),
           ],
         ),
@@ -35,7 +36,7 @@ class DriverProfileTabView extends StatelessWidget {
             'هل أنت متأكد من رغبتك في تسجيل الخروج من حساب سائق نقل الطاقم؟',
             'Are you sure you want to log out of your field transport account?',
           ),
-          style: const TextStyle(fontSize: 14),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.4),
         ),
         actions: [
           TextButton(
@@ -44,8 +45,10 @@ class DriverProfileTabView extends StatelessWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.primaryTeal),
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(dlgContext);
+              await SessionTokenStore.clearSession();
+              if (!context.mounted) return;
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
                 (route) => false,
@@ -98,8 +101,9 @@ class DriverProfileTabView extends StatelessWidget {
                             : AppStrings.tr('سائق نقل الطاقم', 'Staff Transport Driver'),
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.getHeading(context),
+                          height: 1.35,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -107,7 +111,9 @@ class DriverProfileTabView extends StatelessWidget {
                         AppStrings.tr('فريق نقل الطاقم الميداني', 'Field Staff Transport Team'),
                         style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.getTextMuted(context),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.getTextSecondary(context),
+                          height: 1.4,
                         ),
                       ),
                     ],
@@ -126,7 +132,7 @@ class DriverProfileTabView extends StatelessWidget {
                   AppStrings.tr('بيانات المركبة والرخصة', 'Vehicle & License Details'),
                   style: TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.getHeading(context),
                   ),
                 ),
@@ -167,7 +173,7 @@ class DriverProfileTabView extends StatelessWidget {
             icon: const Icon(Icons.logout_rounded),
             label: Text(
               AppStrings.tr('تسجيل الخروج', 'Logout'),
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -186,15 +192,21 @@ class DriverProfileTabView extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: TextStyle(fontSize: 12, color: AppColors.getTextMuted(context)),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.getTextSecondary(context),
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.getHeading(context),
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.getTextPrimary(context),
+                  height: 1.4,
                 ),
               ),
             ],

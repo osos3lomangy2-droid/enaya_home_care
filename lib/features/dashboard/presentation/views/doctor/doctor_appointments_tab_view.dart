@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -6,6 +7,7 @@ import '../../../../../core/design_system/app_spacing.dart';
 import '../../../../../core/design_system/widgets/enaya_button.dart';
 import '../../../../../core/design_system/widgets/enaya_card.dart';
 import '../../../../../core/network/api_endpoints.dart';
+import '../../../../../core/network/session_token_store.dart';
 import '../../../../auth/domain/entities/hospital_user_entity.dart';
 
 class DoctorAppointmentsTabView extends StatefulWidget {
@@ -37,50 +39,58 @@ class _DoctorAppointmentsTabViewState extends State<DoctorAppointmentsTabView> {
     if (!mounted) return;
     setState(() => _isLoading = true);
     try {
+      final headers = await SessionTokenStore.authHeaders();
       final res = await http
-          .get(Uri.parse('${ApiEndpoints.appointments}?patient_id=1'))
-          .timeout(const Duration(seconds: 4));
+          .get(Uri.parse(ApiEndpoints.homeCareVisits), headers: headers)
+          .timeout(const Duration(seconds: 6));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
-        if (data['status'] == 'success' && data['appointments'] is List) {
-          final list = List<Map<String, dynamic>>.from(data['appointments']);
-          final mapped = list.map((apt) {
-            final dateStr = apt['appointment_date'] ?? '';
-            String timeDisplay = '10:00 ص';
+        final rawList = data['visits'];
+        if (rawList is List) {
+          final list = List<Map<String, dynamic>>.from(rawList);
+          final mapped = list.map((visit) {
+            final dateStr = (visit['scheduled_at'] ?? '').toString();
+            String timeDisplay = 'غير محدد';
             if (dateStr.isNotEmpty) {
               try {
-                final dt = DateTime.parse(dateStr);
+                final dt = DateTime.parse(dateStr.replaceFirst(' ', 'T'));
+                final hour12 = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
                 timeDisplay =
-                    '${dt.hour > 12 ? dt.hour - 12 : dt.hour}:${dt.minute.toString().padLeft(2, '0')} ${dt.hour >= 12 ? 'م' : 'ص'}';
+                    '$hour12:${dt.minute.toString().padLeft(2, '0')} ${dt.hour >= 12 ? 'م' : 'ص'}';
               } catch (_) {
                 timeDisplay = dateStr;
               }
             }
 
-            final isDone = apt['state'] == 'done';
+            final rawState = (visit['state'] ?? '').toString();
+            final isDone = rawState == 'completed' || rawState == 'done';
+            final statusLabel = (visit['state_label'] ?? '').toString().trim().isNotEmpty
+                ? visit['state_label'].toString()
+                : (isDone ? 'مكتمل' : (rawState == 'pending' ? 'قيد الانتظار' : 'مؤكد'));
+            final patientName = (visit['patient_name'] ?? '').toString().trim();
+            final patientMrn = (visit['patient_mrn'] ?? '').toString().trim();
+            final zoneName = (visit['zone_name'] ?? visit['zone'] ?? '').toString().trim();
+            final serviceName = (visit['service_name'] ?? '').toString().trim();
+            final vitalsSummary = (visit['vitals_summary'] ?? '').toString().trim();
+            final ageVal = visit['patient_age'];
             return {
-              'id': apt['id'],
-              'name': (apt['patient_name'] != null && apt['patient_name'].toString().trim().isNotEmpty)
-                  ? apt['patient_name']
-                  : 'Ali Sayed',
-              'mrn': (apt['patient_mrn'] != null && apt['patient_mrn'].toString().trim().isNotEmpty)
-                  ? apt['patient_mrn']
-                  : 'MRN/2026/00001',
-              'age': apt['patient_age'] ?? 31,
-              'gender': apt['patient_gender'] == 'female' ? 'أنثى' : 'ذكر',
+              'id': visit['id'],
+              'name': patientName.isNotEmpty ? patientName : 'مريض',
+              'mrn': patientMrn,
+              'age': ageVal is int ? ageVal : (int.tryParse(ageVal?.toString() ?? '') ?? 0),
+              'gender': visit['patient_gender'] == 'female' ? 'أنثى' : 'ذكر',
               'time': timeDisplay,
-              'type': apt['consultation_type'] == 'follow_up'
-                  ? 'زيارة منزلية دورية ومتابعة طبية'
-                  : 'كشف طبي واستشارة',
-              'status': isDone ? 'مكتمل' : (apt['state_label'] ?? 'مؤكد'),
+              'type': serviceName.isNotEmpty ? serviceName : 'زيارة رعاية منزلية',
+              'status': isDone ? 'مكتمل' : statusLabel,
               'statusColor': isDone ? AppColors.vitalNormal : AppColors.primaryTeal,
-              'symptoms': apt['symptoms'] != null && (apt['symptoms'] as String).isNotEmpty
-                  ? apt['symptoms']
-                  : 'متابعة ضغط الدم والجرعات الدوائية في المنزل',
-              'history': 'ملف طبي معتمد في نظام الرعاية المنزلية',
-              'room':
-                  'زيارة منزلية • ${widget.user.departmentLabel.isNotEmpty ? widget.user.departmentLabel : 'الرياض'}',
-              'notes': apt['diagnosis'] ?? '',
+              'symptoms': vitalsSummary.isNotEmpty
+                  ? vitalsSummary
+                  : 'متابعة سريرية ورعاية منزلية',
+              'history': 'ملف طبي معتمد في نظام عناية للرعاية المنزلية',
+              'room': zoneName.isNotEmpty
+                  ? 'زيارة منزلية • $zoneName'
+                  : 'زيارة منزلية • ${widget.user.departmentLabel.isNotEmpty ? widget.user.departmentLabel : 'الرياض'}',
+              'notes': (visit['clinical_notes'] ?? '').toString(),
               'isCompleted': isDone,
               'appointmentCount': 1,
               'allTimes': <String>[timeDisplay],
@@ -532,12 +542,7 @@ class _DoctorAppointmentsTabViewState extends State<DoctorAppointmentsTabView> {
 
           // Consultation Cards List
           if (_isLoading)
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.all(AppSpacing.xl),
-                child: CircularProgressIndicator(),
-              ),
-            )
+            const EnayaSkeletonList(itemCount: 3, shrinkWrap: true, padding: EdgeInsets.zero)
           else if (_filteredConsultations.isEmpty)
             Container(
               padding: const EdgeInsets.all(AppSpacing.xl),

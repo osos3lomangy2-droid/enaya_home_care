@@ -8,6 +8,7 @@ import '../../../../core/design_system/widgets/enaya_card.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/localization/app_strings.dart';
+import '../../../../core/network/session_token_store.dart';
 import '../../../dashboard/presentation/screens/dashboard_screen.dart';
 import '../../data/datasources/auth_remote_data_source.dart';
 import '../cubit/auth_cubit.dart';
@@ -156,10 +157,10 @@ class _OtpScreenState extends State<OtpScreen> {
         phone: widget.phone,
         otpCode: otp,
       );
+      await SessionTokenStore.saveUserSession(verifiedUser.toJson());
       if (!mounted) return;
       setState(() => _isVerifying = false);
-      Navigator.pushAndRemoveUntil(
-        context,
+      Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (_) => DashboardScreen(user: verifiedUser),
         ),
@@ -203,11 +204,12 @@ class _OtpScreenState extends State<OtpScreen> {
       ),
       body: SafeArea(
         child: BlocConsumer<AuthCubit, AuthState>(
-          listener: (context, state) {
+          listener: (context, state) async {
             if (state is AuthSuccess) {
+              await SessionTokenStore.saveUserSession(state.user.toJson());
+              if (!context.mounted) return;
               setState(() => _isVerifying = false);
-              Navigator.pushAndRemoveUntil(
-                context,
+              Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(
                   builder: (_) => DashboardScreen(
                     user: state.user,

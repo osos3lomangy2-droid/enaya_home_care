@@ -50,7 +50,7 @@ class FakeClinicalKpisRepository implements ClinicalKpisRepository {
 const _sampleKpi = ClinicalKpiEntity(
   id: 2901,
   name: 'KPI/2026/02901',
-  reportPeriod: 'الربع الرابع 2026 - العالمية للرعاية المنزلية',
+  reportPeriod: 'الربع الرابع 2026 - عناية للرعاية المنزلية',
   bedOccupancyRate: 88.5,
   avgBradenScore: 14.2,
   highFallRiskCount: 6,
@@ -67,7 +67,10 @@ const _sampleKpi = ClinicalKpiEntity(
 void main() {
   Widget buildTestWidget(ClinicalKpisCubit cubit) {
     return MaterialApp(
-      home: ClinicalKpisScreen(cubitOverride: cubit),
+      home: ClinicalKpisScreen(
+        patientName: 'مريض اختبار',
+        cubitOverride: cubit,
+      ),
     );
   }
 
@@ -79,7 +82,7 @@ void main() {
     await tester.pumpWidget(buildTestWidget(cubit));
     await tester.pumpAndSettle();
 
-    expect(find.text('عبدالرحمن الشهري'), findsOneWidget);
+    expect(find.text('مريض اختبار'), findsOneWidget);
     expect(find.text('MRN-2026-9021'), findsOneWidget);
     expect(find.text('88.5%'), findsOneWidget);
     expect(find.text('14.2'), findsOneWidget);
@@ -103,7 +106,7 @@ void main() {
 
     await tester.enterText(
       find.widgetWithText(TextField, 'فترة التقرير'),
-      'يناير 2027 - العالمية للرعاية المنزلية',
+      'يناير 2027 - عناية للرعاية المنزلية',
     );
     await tester.enterText(
       find.widgetWithText(TextField, 'نسبة إشغال الأسرة (%)'),
@@ -112,7 +115,7 @@ void main() {
     await tester.tap(find.text('اعتماد ونشر التقرير'));
     await tester.pumpAndSettle();
 
-    expect(repo.publishedPeriod, 'يناير 2027 - العالمية للرعاية المنزلية');
+    expect(repo.publishedPeriod, 'يناير 2027 - عناية للرعاية المنزلية');
     expect(repo.publishedOccupancy, 92.0);
     expect(find.text('92.0%'), findsOneWidget);
     await cubit.close();

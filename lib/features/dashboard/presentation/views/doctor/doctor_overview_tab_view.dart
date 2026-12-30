@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -6,13 +7,13 @@ import '../../../../../core/design_system/app_spacing.dart';
 import '../../../../../core/design_system/widgets/enaya_animations.dart';
 import '../../../../../core/design_system/widgets/enaya_card.dart';
 import '../../../../../core/network/api_endpoints.dart';
+import '../../../../../core/network/session_token_store.dart';
 import '../../../../auth/domain/entities/hospital_user_entity.dart';
 import '../../../../home_care/domain/models/home_care_visit_model.dart';
 import '../../../../home_care/presentation/views/field/field_trip_screen.dart';
-import '../../../../prescriptions/presentation/views/prescriptions_screen.dart';
-import '../../../../clinical_alerts/presentation/views/clinical_alerts_screen.dart';
-import '../../../../rehab_sessions/presentation/screens/rehab_sessions_screen.dart';
-import '../../../../care_plans/presentation/views/care_plan_screen.dart';
+import '../../../../home_care/presentation/widgets/digital_staff_id_card.dart';
+import '../../../../home_care/presentation/widgets/field_safety_sos_bar.dart';
+import '../../../../visit_closure/presentation/views/visit_closure_screen.dart';
 
 class DoctorOverviewTabView extends StatefulWidget {
   final HospitalUserEntity user;
@@ -46,30 +47,22 @@ class _DoctorOverviewTabViewState extends State<DoctorOverviewTabView> {
     setState(() => _isLoading = true);
 
     try {
+      final headers = await SessionTokenStore.authHeaders();
       final statsRes = await http
-          .get(Uri.parse(ApiEndpoints.homeCareVisits))
-          .timeout(const Duration(seconds: 4));
+          .get(Uri.parse(ApiEndpoints.homeCareVisits), headers: headers)
+          .timeout(const Duration(seconds: 6));
       if (statsRes.statusCode == 200) {
         final data = jsonDecode(statsRes.body);
         if (data['visits'] is List) {
           final visits = List<Map<String, dynamic>>.from(data['visits']);
           _homeVisitsCount = visits.length;
-          _appointmentsCount = visits.where((v) => v['state'] != 'completed').length;
-        }
-      }
-
-      final aptRes = await http
-          .get(Uri.parse('${ApiEndpoints.appointments}?patient_id=1'))
-          .timeout(const Duration(seconds: 4));
-      if (aptRes.statusCode == 200) {
-        final data = jsonDecode(aptRes.body);
-        if (data['status'] == 'success' && data['appointments'] is List) {
-          final rawQueue = List<Map<String, dynamic>>.from(data['appointments']);
+          _appointmentsCount =
+              visits.where((v) => v['state'] != 'completed' && v['state'] != 'cancelled').length;
           final seenPatients = <String>{};
-          _queue = rawQueue.where((apt) {
-            final mrn = (apt['patient_mrn'] ?? '').toString().trim().toLowerCase();
-            final name = (apt['patient_name'] ?? '').toString().trim().toLowerCase();
-            final key = mrn.isNotEmpty ? mrn : (name.isNotEmpty ? name : apt['id'].toString());
+          _queue = visits.where((visit) {
+            final mrn = (visit['patient_mrn'] ?? '').toString().trim().toLowerCase();
+            final name = (visit['patient_name'] ?? '').toString().trim().toLowerCase();
+            final key = mrn.isNotEmpty ? mrn : (name.isNotEmpty ? name : visit['id'].toString());
             return seenPatients.add(key);
           }).toList();
         }
@@ -239,12 +232,7 @@ class _DoctorOverviewTabViewState extends State<DoctorOverviewTabView> {
             const SizedBox(height: AppSpacing.xs),
 
             if (_isLoading)
-              const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(AppSpacing.lg),
-                  child: CircularProgressIndicator(),
-                ),
-              )
+              const EnayaSkeletonList(itemCount: 3, shrinkWrap: true, padding: EdgeInsets.zero)
             else if (_queue.isEmpty)
               EnayaCard(
                 padding: const EdgeInsets.all(AppSpacing.lg),
@@ -256,34 +244,36 @@ class _DoctorOverviewTabViewState extends State<DoctorOverviewTabView> {
                 ),
               )
             else
-              ..._queue.take(3).map((apt) {
-                final dateStr = apt['appointment_date'] ?? '';
-                String timeDisplay = '10:00 ص';
+              ..._queue.take(3).map((visit) {
+                final dateStr = (visit['scheduled_at'] ?? '').toString();
+                String timeDisplay = 'غير محدد';
                 if (dateStr.isNotEmpty) {
                   try {
-                    final dt = DateTime.parse(dateStr);
-                    timeDisplay = '${dt.hour > 12 ? dt.hour - 12 : dt.hour}:${dt.minute.toString().padLeft(2, '0')} ${dt.hour >= 12 ? 'م' : 'ص'}';
+                    final dt = DateTime.parse(dateStr.replaceFirst(' ', 'T'));
+                    final hour12 = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
+                    timeDisplay = '$hour12:${dt.minute.toString().padLeft(2, '0')} ${dt.hour >= 12 ? 'م' : 'ص'}';
                   } catch (_) {
                     timeDisplay = dateStr;
                   }
                 }
+                final rawState = (visit['state'] ?? '').toString();
+                final isDone = rawState == 'completed' || rawState == 'done';
+                final vitalsSummary = (visit['vitals_summary'] ?? '').toString().trim();
+                final serviceName = (visit['service_name'] ?? '').toString().trim();
+                final statusLabel = (visit['state_label'] ?? '').toString().trim();
 
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: _buildPatientQueueItem(
                     context,
-                    name: apt['patient_name'] ?? 'مريض',
-                    mrn: apt['patient_mrn'] ?? '',
+                    name: (visit['patient_name'] ?? 'مريض').toString(),
+                    mrn: (visit['patient_mrn'] ?? '').toString(),
                     time: timeDisplay,
-                    type: apt['consultation_type'] == 'follow_up'
-                        ? 'متابعة منزلية دورية'
-                        : (apt['specialization'] ?? 'زيارة طبيب منزلي'),
-                    status: apt['state_label'] ?? 'مؤكد',
-                    statusColor: apt['state'] == 'done'
-                        ? AppColors.vitalNormal
-                        : AppColors.primaryTeal,
-                    symptoms: apt['symptoms'] != null && (apt['symptoms'] as String).isNotEmpty
-                        ? apt['symptoms']
+                    type: serviceName.isNotEmpty ? serviceName : 'زيارة رعاية منزلية',
+                    status: statusLabel.isNotEmpty ? statusLabel : (isDone ? 'مكتمل' : 'مؤكد'),
+                    statusColor: isDone ? AppColors.vitalNormal : AppColors.primaryTeal,
+                    symptoms: vitalsSummary.isNotEmpty
+                        ? vitalsSummary
                         : 'تقييم طبي ومتابعة منزلية دورية',
                   ),
                 );
@@ -450,41 +440,67 @@ class _DoctorOverviewTabViewState extends State<DoctorOverviewTabView> {
   Widget _buildDoctorClinicalToolsSection(BuildContext context) {
     final tools = [
       (
-        title: 'الوصفات والأدوية المنزلية',
-        icon: Icons.medication_rounded,
+        title: 'جدول زيارات اليوم',
+        icon: Icons.calendar_today_rounded,
         color: AppColors.primaryTeal,
+        onTap: () => widget.onNavigateToTab(1),
+      ),
+      (
+        title: 'إغلاق الزيارة والتوقيع',
+        icon: Icons.draw_rounded,
+        color: AppColors.accentEmerald,
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const PrescriptionsScreen(
-              patientId: 1,
-              patientName: 'مريض الرعاية المنزلية',
-              patientMrn: 'MRN/HC/001',
+            builder: (_) => VisitClosureScreen(
+              patientId: widget.user.id,
+              patientName: widget.user.name,
+              patientMrn: '',
+              patientPhone: widget.user.phone,
             ),
           ),
         ),
       ),
       (
-        title: 'خطط الرعاية المنزلية',
-        icon: Icons.event_note_outlined,
-        color: AppColors.primaryTeal,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const CarePlanScreen(patientId: 1, patientName: 'مريض الرعاية المنزلية')),
+        title: 'الهوية الرقمية للطبيب',
+        icon: Icons.badge_rounded,
+        color: AppColors.headingPetrol,
+        onTap: () => showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: AppColors.getSurface(context),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          builder: (_) => const SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(AppSpacing.md),
+              child: SingleChildScrollView(child: DigitalStaffIdCard()),
+            ),
+          ),
         ),
       ),
       (
-        title: 'التنبيهات الطبية الحرجة',
-        icon: Icons.notification_important_outlined,
-        color: AppColors.primaryTeal,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const ClinicalAlertsScreen(patientId: 1)),
-        ),
-      ),
-      (
-        title: 'برامج العلاج الطبيعي والتأهيل',
-        icon: Icons.accessibility_new_rounded,
-        color: AppColors.accentEmerald,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const RehabSessionsScreen(patientId: 1, patientName: 'مريض الرعاية المنزلية', patientMrn: 'MRN/HC/001')),
+        title: 'إنذار NEWS2 واستغاثة SOS',
+        icon: Icons.sos_rounded,
+        color: AppColors.vitalCritical,
+        onTap: () => showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: AppColors.getSurface(context),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          builder: (_) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: SingleChildScrollView(
+                child: FieldSafetySosBar(
+                  visitId: 0,
+                  staffName: widget.user.name,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     ];

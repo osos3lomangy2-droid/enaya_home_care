@@ -93,7 +93,7 @@ class ApiEndpoints {
   static const String clinicalKpis = '/api/homecare/clinical-kpis';
   static const String publishClinicalKpi = '/api/homecare/clinical-kpis/publish';
 
-  // Standalone Alalameya Home Care Direct Endpoints (:8079)
+  // Standalone Enaya Home Care Direct Endpoints (:8079)
   static String get homeCarePing => '$baseUrl/api/homecare/ping';
   static String get homeCareDoorstepOtp => '$baseUrl/api/homecare/visits/doorstep-otp/verify';
   static String get homeCareShuttleTrips => '$baseUrl/api/homecare/driver/shuttle-trips';

@@ -17,7 +17,7 @@ class MedicalConsentsScreen extends StatefulWidget {
   const MedicalConsentsScreen({
     super.key,
     this.patientId = 101,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.cubitOverride,
   });
@@ -98,7 +98,7 @@ class _MedicalConsentsScreenState extends State<MedicalConsentsScreen> {
     final nameController = TextEditingController(
       text: consent.guardianName.isNotEmpty
           ? consent.guardianName
-          : 'خالد عبدالرحمن الشهري',
+          : '',
     );
     final idController = TextEditingController(
       text: consent.guardianNationalId.isNotEmpty

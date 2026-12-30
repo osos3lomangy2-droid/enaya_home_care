@@ -1,10 +1,11 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/auth/role_permissions.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_glass.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/widgets/enaya_animations.dart';
+import '../../../../core/design_system/widgets/enaya_card.dart';
 import '../../../../core/design_system/widgets/responsive_content.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/logging/app_logger.dart';
@@ -21,6 +22,7 @@ import '../../../home_care/presentation/views/home_care_catalog_screen.dart';
 import '../../../home_care/presentation/views/family_care_log_screen.dart';
 import 'executive_mobile_view.dart';
 import '../../../patient_tickets/presentation/screens/patient_tickets_screen.dart';
+import '../../../referrals/presentation/views/referrals_vip_screen.dart';
 
 /// الواجهة الرئيسية المبسّطة — بدون تكرار مع باقي التبويبات:
 /// 1. ترحيب هادئ + مبدّل المستفيد + طوارئ 997.
@@ -91,8 +93,11 @@ class OverviewTabView extends StatelessWidget {
         ? AppStrings.tr('صباح الخير', 'Good morning')
         : AppStrings.tr('مساء الخير', 'Good evening');
 
-    return AppGlass.heroCard(
-      context: context,
+    final heading = AppColors.getHeading(context);
+    final secondary = AppColors.getTextSecondary(context);
+    final primary = AppColors.getPrimary(context);
+
+    return EnayaCard(
       padding: const EdgeInsets.all(AppSpacing.mlg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,12 +107,13 @@ class OverviewTabView extends StatelessWidget {
               Expanded(
                 child: Text(
                   greeting,
-                  maxLines: 1,
+                  maxLines: 2,
+                  softWrap: true,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white.withValues(alpha: 0.86),
+                    color: secondary,
                   ),
                 ),
               ),
@@ -119,7 +125,9 @@ class OverviewTabView extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 36),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.94),
+                    color: AppColors.isDark(context)
+                        ? AppColors.errorBgDark
+                        : AppColors.errorBgLight,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
                     border: Border.all(
                       color: AppColors.errorRed.withValues(alpha: 0.25),
@@ -155,10 +163,10 @@ class OverviewTabView extends StatelessWidget {
             patient.name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: heading,
               height: 1.35,
             ),
           ),
@@ -173,7 +181,7 @@ class OverviewTabView extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w400,
-              color: Colors.white.withValues(alpha: 0.85),
+              color: secondary,
               height: 1.45,
             ),
           ),
@@ -184,17 +192,18 @@ class OverviewTabView extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: AppGlass.glassPillDecoration(
-                  context: context,
-                  onDarkHero: true,
+                decoration: BoxDecoration(
+                  color: AppColors.getSurfaceHigh(context),
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+                  border: Border.all(color: AppColors.getBorder(context), width: 1),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.person_outline_rounded,
                       size: 16,
-                      color: Colors.white,
+                      color: primary,
                     ),
                     const SizedBox(width: 6),
                     Flexible(
@@ -202,12 +211,13 @@ class OverviewTabView extends StatelessWidget {
                         activeMember == null || activeMember.isSelf
                             ? AppStrings.tr('ملفي الشخصي', 'My Profile')
                             : activeMember.name,
-                        maxLines: 1,
+                        maxLines: 2,
+                        softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          color: heading,
                         ),
                       ),
                     ),
@@ -215,7 +225,7 @@ class OverviewTabView extends StatelessWidget {
                     Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 16,
-                      color: Colors.white.withValues(alpha: 0.9),
+                      color: secondary,
                     ),
                   ],
                 ),
@@ -397,6 +407,11 @@ class OverviewTabView extends StatelessWidget {
     ];
 
     final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isCompactPhone = screenWidth < 380;
+    final cardExtent = textScale > 1.25
+        ? 152.0
+        : (isCompactPhone ? 116.0 : 108.0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -415,16 +430,16 @@ class OverviewTabView extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.smd),
 
-        // شبكة 2×4 تحريرية نظيفة بدون مربعات أيقونات ملونة + سطر تعريفي هادئ لكل قسم
+        // شبكة 2×4 تحريرية نظيفة بمساحات مرنة تمنع قص النص العربي على شاشات 360px
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: categories.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            crossAxisSpacing: 12,
+            crossAxisSpacing: isCompactPhone ? 8 : 12,
             mainAxisSpacing: 12,
-            mainAxisExtent: textScale > 1.25 ? 132 : 96,
+            mainAxisExtent: cardExtent,
           ),
           itemBuilder: (context, idx) {
             final item = categories[idx];
@@ -435,8 +450,8 @@ class OverviewTabView extends StatelessWidget {
             return EnayaScaleTap(
               onTap: item.onTap,
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
+                padding: EdgeInsets.symmetric(
+                  horizontal: isCompactPhone ? 10 : 12,
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
@@ -452,55 +467,55 @@ class OverviewTabView extends StatelessWidget {
                         : AppColors.getBorder(context),
                     width: 1.0,
                   ),
-                  boxShadow: isDark
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: AppColors.headingPetrol.withValues(alpha: 0.04),
-                            blurRadius: 12,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
                 ),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      width: 38,
-                      height: 38,
+                      width: isCompactPhone ? 34 : 38,
+                      height: isCompactPhone ? 34 : 38,
                       decoration: BoxDecoration(
                         color: iconColor.withValues(alpha: isDark ? 0.16 : 0.10),
                         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                       ),
-                      child: Icon(item.icon, size: 20, color: iconColor),
+                      child: Icon(
+                        item.icon,
+                        size: isCompactPhone ? 18 : 20,
+                        color: iconColor,
+                      ),
                     ),
-                    const SizedBox(width: 10),
+                    SizedBox(width: isCompactPhone ? 8 : 10),
                     Expanded(
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             item.title,
                             maxLines: 2,
+                            softWrap: true,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
+                              fontSize: isCompactPhone ? 12.5 : 13,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.getTextPrimary(context),
                               height: 1.3,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 3),
                           Text(
                             item.subtitle,
                             maxLines: 2,
+                            softWrap: true,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w400,
                               color: isPackage
                                   ? iconColor
                                   : AppColors.getTextSecondary(context),
-                              height: 1.25,
+                              height: 1.3,
                             ),
                           ),
                         ],
@@ -527,7 +542,7 @@ class OverviewTabView extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: textScale > 1.25 ? 128 : 92,
+          height: textScale > 1.25 ? 140 : 106,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
@@ -722,6 +737,24 @@ class OverviewTabView extends StatelessWidget {
                 icon: Icons.phone_callback_rounded,
                 onTap: () => _requestCallback(context),
               ),
+              if (patient.id > 0) ...[
+                Divider(height: 1, indent: 60, color: dividerColor),
+                _buildCategoryRow(
+                  context,
+                  title: AppStrings.tr('برنامج الإحالة وعضوية VIP', 'Referrals & VIP Program'),
+                  subtitle: AppStrings.tr('شارك كودك واحصل على رصيد فوري في محفظتك', 'Share your code and earn wallet rewards'),
+                  icon: Icons.card_giftcard_rounded,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ReferralsVipScreen(
+                        patientId: patient.id,
+                        patientPhone: patient.phone,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
               Divider(height: 1, indent: 60, color: dividerColor),
               _buildCategoryRow(
                 context,
@@ -958,7 +991,7 @@ class OverviewTabView extends StatelessWidget {
     return EnayaScaleTap(
       onTap: onTap,
       child: Container(
-        width: 186,
+        width: 196,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: AppColors.getSurface(context),
@@ -971,30 +1004,33 @@ class OverviewTabView extends StatelessWidget {
           ),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               title,
               maxLines: 2,
+              softWrap: true,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: AppColors.getTextPrimary(context),
-                height: 1.3,
+                height: 1.35,
               ),
             ),
             const SizedBox(height: 3),
             Text(
               meta,
               maxLines: 2,
+              softWrap: true,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 12,
-                fontWeight: accentGreen ? FontWeight.w700 : FontWeight.w400,
+                fontWeight: accentGreen ? FontWeight.w600 : FontWeight.w400,
                 color: accentGreen ? accent : AppColors.getTextSecondary(context),
-                height: 1.25,
+                height: 1.35,
               ),
             ),
           ],
@@ -1140,10 +1176,7 @@ class _QuickCategoryPreviewSheetState
             ),
             const SizedBox(height: AppSpacing.sm),
             if (_loading)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 28),
-                child: Center(child: CircularProgressIndicator()),
-              )
+              const EnayaSkeletonList(itemCount: 3, shrinkWrap: true, padding: EdgeInsets.zero)
             else if (_failed || _topServices.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 20),

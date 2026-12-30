@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,7 +9,7 @@ import '../../domain/entities/referral_profile_entity.dart';
 import '../cubit/referrals_cubit.dart';
 import '../cubit/referrals_state.dart';
 
-/// Strict 3-color brand palette for Alalameya Home Care:
+/// Strict 3-color brand palette for Enaya Home Care:
 /// #0C505B (Deep Petrol), #137A87 (Primary Teal), #3E6B2A (Calm Green)
 class ReferralsVipScreen extends StatelessWidget {
   final int patientId;
@@ -75,7 +76,7 @@ class _ReferralsVipBodyState extends State<_ReferralsVipBody> {
   void _shareWhatsapp(ReferralProfileEntity profile) {
     final link = profile.shareLink.isNotEmpty
         ? profile.shareLink
-        : 'https://wa.me/?text=${Uri.encodeComponent('استخدم كود الإحالة ${profile.referralCode} لدى العالمية للرعاية المنزلية للحصول على خصم 100 ر.س')}';
+        : 'https://wa.me/?text=${Uri.encodeComponent('استخدم كود الإحالة ${profile.referralCode} لدى عناية للرعاية المنزلية للحصول على خصم 100 ر.س')}';
     Clipboard.setData(ClipboardData(text: link));
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -137,9 +138,7 @@ class _ReferralsVipBodyState extends State<_ReferralsVipBody> {
           },
           builder: (context, state) {
             if (state is ReferralsLoading || state is ReferralsInitial) {
-              return const Center(
-                child: CircularProgressIndicator(color: _primaryTeal),
-              );
+              return const EnayaBrandLoader(message: 'جاري تحميل برنامج الإحالة...');
             }
             if (state is ReferralsError) {
               return Center(
@@ -431,14 +430,7 @@ class _ReferralsVipBodyState extends State<_ReferralsVipBody> {
                     ),
                   ),
                   child: state.isApplyingCode
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
+                      ? const EnayaInlineSpinner(size: 16, color: Colors.white)
                       : const Text(
                           'تطبيق الكود',
                           style: TextStyle(

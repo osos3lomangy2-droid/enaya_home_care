@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/services.dart';
 import 'package:lottie/lottie.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -344,7 +345,7 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
                                       icon: _iconForOdooCategory(cat),
                                       includedFeatures: const [
                                         'تنفيذ بواسطة ممارس مرخّص من الهيئة السعودية للتخصصات الصحية',
-                                        'السعر المعروض قبل ضريبة القيمة المضافة (0% للمواطن / 15% للمقيم)',
+                                        'السعر المعروض قبل الضريبة (0% تتحملها الدولة للمواطن على الخدمات الطبية المؤهلة / 15% للمقيمين وللخدمات غير الطبية)',
                                       ],
                                     );
                                   });
@@ -692,7 +693,7 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'تم تسجيل طلبك وجدولته في نظام العالمية للرعاية المنزلية الطبي. يمكنك الآن متابعة وصول الفريق الطبي مباشرة.',
+                'تم تسجيل طلبك وجدولته في نظام عناية للرعاية المنزلية الطبي. يمكنك الآن متابعة وصول الفريق الطبي مباشرة.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTypography.bodyFont,
@@ -810,7 +811,7 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
                   onPressed: () async {
                     HapticFeedback.selectionClick();
                     final msg = [
-                      'تم حجز زيارة رعاية منزلية من العالمية للرعاية المنزلية:',
+                      'تم حجز زيارة رعاية منزلية من عناية للرعاية المنزلية:',
                       '• رقم الحجز: $visitNumber',
                       '• الخدمة: ${_selectedService.title}',
                       '• المستفيد: ${_selectedBeneficiary.name}',
@@ -2016,7 +2017,7 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
               runSpacing: 6,
               children: [
                 ChoiceChip(
-                  label: const Text('مواطن سعودي (0% ضريبة)'),
+                  label: const Text('مواطن سعودي (0% طبية مؤهلة)'),
                   selected: _idType == 'citizen',
                   onSelected: (_) => setState(() => _idType = 'citizen'),
                 ),
@@ -2026,7 +2027,7 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
                   onSelected: (_) => setState(() => _idType = 'resident'),
                 ),
                 ChoiceChip(
-                  label: const Text('زائر / معتمر (15%)'),
+                  label: const Text('زائر / معتمر (15% ضريبة)'),
                   selected: _idType == 'visitor',
                   onSelected: (_) => setState(() => _idType = 'visitor'),
                 ),
@@ -2173,8 +2174,8 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
                       children: [
                         Text(
                           _idType == 'citizen'
-                              ? 'ضريبة القيمة المضافة (0% معفى للمواطن):'
-                              : 'ضريبة القيمة المضافة (15%):',
+                              ? 'ضريبة القيمة المضافة (0% تتحملها الدولة للخدمات الطبية المؤهلة):'
+                              : 'ضريبة القيمة المضافة (15% للمقيمين وللخدمات غير الطبية):',
                           style: TextStyle(
                             fontFamily: AppTypography.bodyFont,
                             fontSize: 12,
@@ -2412,11 +2413,7 @@ class _HomeCareBookingScreenState extends State<HomeCareBookingScreen> {
                         ),
                       )
                 : (_isSubmitting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                      )
+                    ? const EnayaInlineSpinner(size: 18, color: Colors.white)
                     : Text(
                         'تأكيد ودفع ${_totalAmount.toStringAsFixed(0)} ر.س',
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),

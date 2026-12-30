@@ -26,7 +26,7 @@ class HomeLabRequestModel extends HomeLabRequestEntity {
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: (json['name'] ?? '').toString(),
       patientId: (json['patient_id'] as num?)?.toInt() ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       testPanel: (json['test_panel'] ?? 'cbc_chem').toString(),
       testPanelName: (json['test_panel_name'] ??

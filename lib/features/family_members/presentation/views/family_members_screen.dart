@@ -4,9 +4,8 @@ import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/app_typography.dart';
 import '../../../../core/design_system/widgets/enaya_card.dart';
+import '../../../../core/design_system/widgets/enaya_loaders.dart';
 import '../../../../core/di/injection_container.dart';
-import '../../../appointments/presentation/screens/book_appointment_screen.dart';
-import '../../../auth/domain/entities/patient_entity.dart';
 import '../../../home_care/domain/models/home_care_service_model.dart';
 import '../../../home_care/presentation/views/home_care_booking_screen.dart';
 import '../../domain/entities/family_member_entity.dart';
@@ -22,14 +21,14 @@ class FamilyMembersScreen extends StatelessWidget {
   const FamilyMembersScreen({
     super.key,
     this.patientId = 101,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.patientPhone = '0500000000',
   });
 
   @override
   Widget build(BuildContext context) {
-    final resolvedName = patientName.trim().isNotEmpty ? patientName : 'عبدالرحمن الشهري';
+    final resolvedName = patientName.trim().isNotEmpty ? patientName : '';
     final resolvedMrn = patientMrn.trim().isNotEmpty ? patientMrn : 'MRN-2026-9021';
 
     return BlocProvider(
@@ -99,7 +98,7 @@ class _FamilyMembersView extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is FamilyMembersLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const EnayaSkeletonList(itemCount: 3);
           }
 
           if (state is FamilyMembersError) {
@@ -473,21 +472,16 @@ class _FamilyMembersView extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                   ),
                   onPressed: () {
-                    final dependentAsPatient = PatientEntity(
-                      id: member.patientId,
-                      name: member.name,
-                      mrn: member.patientMrn,
-                      phone: patientPhone,
-                      bloodGroup: member.bloodType,
-                      gender: member.gender,
-                      age: 35,
-                      isAdmitted: false,
-                      bedName: '',
-                    );
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => BookAppointmentScreen(patient: dependentAsPatient),
+                        builder: (_) => HomeCareBookingScreen(
+                          initialService: HomeCareService.defaultServices.first,
+                          patientId: member.patientId,
+                          patientName: member.name,
+                          patientPhone: patientPhone,
+                          patientMrn: member.patientMrn,
+                        ),
                       ),
                     );
                   },

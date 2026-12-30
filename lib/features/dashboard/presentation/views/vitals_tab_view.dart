@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -160,10 +161,7 @@ class _VitalsTabViewState extends State<VitalsTabView> {
               ),
 
               if (_loading)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 48),
-                  child: Center(child: CircularProgressIndicator()),
-                )
+                const EnayaSkeletonList(itemCount: 2, showKpiHeader: true, shrinkWrap: true, padding: EdgeInsets.zero)
               else if (_latestVitals != null)
                 EnayaCard(
                   child: Column(

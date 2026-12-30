@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:enaya_home_care/core/design_system/app_colors.dart';
 import 'package:enaya_home_care/core/design_system/app_spacing.dart';
@@ -119,10 +120,7 @@ class _DriverFieldTripsViewState extends State<DriverFieldTripsView> {
           children: [
             _buildDriverStatsHeader(),
             if (_isLoading)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32),
-                child: Center(child: CircularProgressIndicator()),
-              )
+              const EnayaSkeletonList(itemCount: 3, shrinkWrap: true, padding: EdgeInsets.zero)
             else if (_errorMessage != null)
               EnayaEmptyState.networkError(
                 title: 'تعذر تحميل رحلات اليوم',

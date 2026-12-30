@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -18,7 +18,7 @@ class PatientFeedbackScreen extends StatelessWidget {
   const PatientFeedbackScreen({
     super.key,
     required this.patientId,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.patientPhone = '',
     this.cubitOverride,
@@ -27,7 +27,7 @@ class PatientFeedbackScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveName =
-        patientName.trim().isEmpty ? 'عبدالرحمن الشهري' : patientName.trim();
+        patientName.trim().isEmpty ? '' : patientName.trim();
     final effectiveMrn =
         patientMrn.trim().isEmpty ? 'MRN-2026-9021' : patientMrn.trim();
 
@@ -121,7 +121,7 @@ class _PatientFeedbackBodyState extends State<_PatientFeedbackBody> {
                 children: [
                   Text(
                     state.successMessage ??
-                        'شكراً لك، تم استلام تقييمك بنجاح وإرساله إلى إدارة الجودة في العالمية للرعاية المنزلية.',
+                        'شكراً لك، تم استلام تقييمك بنجاح وإرساله إلى إدارة الجودة في عناية للرعاية المنزلية.',
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamilyCairo,
                       fontSize: 13,
@@ -612,7 +612,7 @@ class _PatientFeedbackBodyState extends State<_PatientFeedbackBody> {
           fontSize: 14,
         ),
         decoration: InputDecoration(
-          labelText: 'مقترحات وملاحظات لإدارة العالمية للرعاية المنزلية',
+          labelText: 'مقترحات وملاحظات لإدارة عناية للرعاية المنزلية',
           labelStyle: const TextStyle(
             fontFamily: AppTypography.fontFamilyCairo,
             fontSize: 13,

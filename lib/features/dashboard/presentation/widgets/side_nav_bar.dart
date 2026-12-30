@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/localization/app_strings.dart';
+import '../../../../core/network/session_token_store.dart';
 import '../../../../core/theme/app_settings_cubit.dart';
 import '../../../auth/domain/entities/hospital_user_entity.dart';
 import '../../../auth/domain/entities/patient_entity.dart';
@@ -480,10 +481,11 @@ class SideNavBar extends StatelessWidget {
               backgroundColor: AppColors.primaryTeal,
               foregroundColor: Colors.white,
             ),
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(dialogCtx);
-              Navigator.pushAndRemoveUntil(
-                context,
+              await SessionTokenStore.clearSession();
+              if (!context.mounted) return;
+              Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
                 (route) => false,
               );

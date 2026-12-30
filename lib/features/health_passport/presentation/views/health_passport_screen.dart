@@ -19,7 +19,7 @@ class HealthPassportScreen extends StatelessWidget {
   const HealthPassportScreen({
     super.key,
     required this.patientId,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.patientPhone = '',
     this.cubitOverride,
@@ -28,7 +28,7 @@ class HealthPassportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveName =
-        patientName.trim().isEmpty ? 'عبدالرحمن الشهري' : patientName.trim();
+        patientName.trim().isEmpty ? '' : patientName.trim();
     final effectiveMrn =
         patientMrn.trim().isEmpty ? 'MRN-2026-9021' : patientMrn.trim();
 

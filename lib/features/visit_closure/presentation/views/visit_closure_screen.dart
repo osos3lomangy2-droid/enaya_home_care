@@ -1,3 +1,4 @@
+import 'package:enaya_home_care/core/design_system/widgets/enaya_loaders.dart';
 import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class VisitClosureScreen extends StatelessWidget {
   const VisitClosureScreen({
     super.key,
     required this.patientId,
-    this.patientName = 'عبدالرحمن الشهري',
+    this.patientName = '',
     this.patientMrn = 'MRN-2026-9021',
     this.patientPhone = '',
     this.cubitOverride,
@@ -30,7 +31,7 @@ class VisitClosureScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveName =
-        patientName.trim().isEmpty ? 'عبدالرحمن الشهري' : patientName.trim();
+        patientName.trim().isEmpty ? '' : patientName.trim();
     final effectiveMrn =
         patientMrn.trim().isEmpty ? 'MRN-2026-9021' : patientMrn.trim();
 
@@ -502,7 +503,7 @@ class _VisitClosureBodyState extends State<_VisitClosureBody> {
           },
           builder: (context, state) {
             if (state is VisitClosureLoading || state is VisitClosureInitial) {
-              return const Center(child: CircularProgressIndicator());
+              return const EnayaBrandLoader(message: 'جاري تحميل بيانات الزيارة...');
             }
 
             if (state is VisitClosureError) {
@@ -554,6 +555,43 @@ class _VisitClosureBodyState extends State<_VisitClosureBody> {
                       const SizedBox(height: AppSpacing.md),
                       _buildSignerAndRatingCard(context),
                       const SizedBox(height: AppSpacing.md),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.getPrimaryLight(context),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: AppColors.primaryTeal.withValues(alpha: 0.25),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'جاهزية تسجيل الخروج (Check-out): '
+                              'التقرير الفني (${_clinicalNotesController.text.trim().isNotEmpty ? "مكتمل" : "مطلوب"}) • '
+                              'التحصيل (${_paymentMethod == 'package' ? 'باقة' : _paymentMethod == 'mada' ? 'مدى' : _paymentMethod == 'wallet' ? 'محفظة' : 'نقدي'})',
+                              key: const Key('checkout_readiness_summary'),
+                              style: TextStyle(
+                                fontFamily: AppTypography.fontFamilyCairo,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.getHeading(context),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'ضريبة 0% تتحملها الدولة للمواطن على الخدمات الطبية المؤهلة / 15% للمقيمين وللخدمات غير الطبية',
+                              style: TextStyle(
+                                fontFamily: AppTypography.fontFamilyCairo,
+                                fontSize: 11,
+                                color: AppColors.getTextSecondary(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
@@ -562,17 +600,10 @@ class _VisitClosureBodyState extends State<_VisitClosureBody> {
                               ? null
                               : () => _submitClosure(activeVisit),
                           icon: loaded.isSubmitting
-                              ? const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Icon(Icons.verified_user_rounded),
+                              ? const EnayaInlineSpinner(size: 18, color: Colors.white)
+                              : const Icon(Icons.logout_rounded),
                           label: const Text(
-                            'تأكيد واستلام الخدمة رسمياً',
+                            'تسجيل الخروج / إنهاء الجلسة (Check-out)',
                             style: TextStyle(
                               fontFamily: AppTypography.fontFamilyTajawal,
                               fontWeight: FontWeight.bold,

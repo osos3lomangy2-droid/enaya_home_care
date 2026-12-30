@@ -23,7 +23,7 @@ class HealthPassportModel extends HealthPassportEntity {
     final rawVitals = (json['latest_vitals'] as Map<String, dynamic>?) ?? {};
     return HealthPassportModel(
       patientId: (json['patient_id'] as num?)?.toInt() ?? 101,
-      patientName: (json['patient_name'] ?? 'عبدالرحمن الشهري').toString(),
+      patientName: (json['patient_name'] ?? '').toString(),
       patientMrn: (json['patient_mrn'] ?? 'MRN-2026-9021').toString(),
       nationalId: (json['national_id'] ?? '1084529310').toString(),
       birthDate: (json['birth_date'] ?? '1964-05-18').toString(),

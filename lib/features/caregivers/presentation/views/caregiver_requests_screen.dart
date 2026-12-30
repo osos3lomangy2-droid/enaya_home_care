@@ -563,7 +563,7 @@ class _CaregiverRequestsBody extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
       ),
       child: Text(
-        'يوفر العالمية للرعاية المنزلية مرافقين ومساعدين شخصيين معتمدين لرعاية كبار السن ومرافقة المرضى في المواعيد والفحوصات الخارجية.',
+        'يوفر عناية للرعاية المنزلية مرافقين ومساعدين شخصيين معتمدين لرعاية كبار السن ومرافقة المرضى في المواعيد والفحوصات الخارجية.',
         style: TextStyle(
           fontFamily: AppTypography.fontFamilyCairo,
           fontSize: 13,

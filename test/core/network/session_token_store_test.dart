@@ -5,7 +5,7 @@ import 'package:enaya_home_care/core/network/session_token_store.dart';
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    await SessionTokenStore.clearToken();
+    await SessionTokenStore.clearSession();
   });
 
   test('saves, returns Authorization header, and clears bearer token', () async {
@@ -21,5 +21,32 @@ void main() {
 
     await SessionTokenStore.clearToken();
     expect(await SessionTokenStore.getToken(), isNull);
+  });
+
+  test('saves, restores, and clears full user session (token + userJson)', () async {
+    expect(await SessionTokenStore.getSavedUserSession(), isNull);
+
+    final userPayload = <String, dynamic>{
+      'id': 42,
+      'name': 'خالد العتيبي',
+      'phone': '0551234567',
+      'role': 'patient',
+      'mrn': 'MRN-2026-0042',
+    };
+
+    await SessionTokenStore.saveToken('jwt.token.value');
+    await SessionTokenStore.saveUserSession(userPayload);
+
+    final restored = await SessionTokenStore.getSavedUserSession();
+    expect(restored, isNotNull);
+    expect(restored!['id'], 42);
+    expect(restored['name'], 'خالد العتيبي');
+    expect(restored['role'], 'patient');
+    expect(restored['mrn'], 'MRN-2026-0042');
+    expect(await SessionTokenStore.getToken(), 'jwt.token.value');
+
+    await SessionTokenStore.clearSession();
+    expect(await SessionTokenStore.getToken(), isNull);
+    expect(await SessionTokenStore.getSavedUserSession(), isNull);
   });
 }

@@ -69,7 +69,7 @@ class _ExecutiveMobileViewState extends State<ExecutiveMobileView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('إيراد اليوم المحصّل — العالمية للرعاية المنزلية', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  const Text('إيراد اليوم المحصّل — عناية للرعاية المنزلية', style: TextStyle(color: Colors.white70, fontSize: 12)),
                   const SizedBox(height: 6),
                   Text(
                     '${_todayRevenue.toStringAsFixed(0)} ر.س',

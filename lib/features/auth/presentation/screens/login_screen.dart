@@ -10,6 +10,7 @@ import '../../../../core/di/injection_container.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/network/api_endpoints.dart';
+import '../../../../core/network/session_token_store.dart';
 import '../../../../core/theme/app_settings_cubit.dart';
 import '../../../dashboard/presentation/screens/dashboard_screen.dart';
 import '../../data/datasources/auth_remote_data_source.dart';
@@ -82,32 +83,57 @@ class _LoginViewState extends State<_LoginView> {
         email: email,
         password: password,
       );
+      await SessionTokenStore.saveUserSession(user.toJson());
       if (!context.mounted) return;
-      Navigator.pushReplacement(
-        context,
+      Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (_) => DashboardScreen(user: user),
         ),
+        (route) => false,
       );
+    } on NetworkException catch (e) {
+      if (!context.mounted) return;
+      _showAuthErrorSnackBar(context, e.message, isConnectionError: true);
     } on ServerException catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.message),
-          backgroundColor: AppColors.vitalCritical,
-        ),
-      );
+      final isConn = e.message.contains('اتصال') ||
+          e.message.contains('الوصول') ||
+          e.message.contains('مهلة') ||
+          e.message.contains('الشبكة');
+      _showAuthErrorSnackBar(context, e.message, isConnectionError: isConn);
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('تعذر تسجيل دخول الكادر الطبي، يرجى المحاولة مرة أخرى'),
-          backgroundColor: AppColors.vitalCritical,
-        ),
+      _showAuthErrorSnackBar(
+        context,
+        'تعذر الاتصال بخادم الرعاية المنزلية. تحقق من الشبكة أو إعدادات السيرفر.',
+        isConnectionError: true,
       );
     } finally {
       if (mounted) setState(() => _isStaffLoggingIn = false);
     }
+  }
+
+  void _showAuthErrorSnackBar(
+    BuildContext context,
+    String message, {
+    required bool isConnectionError,
+  }) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: AppColors.vitalCritical,
+          duration: Duration(seconds: isConnectionError ? 6 : 4),
+          action: isConnectionError
+              ? SnackBarAction(
+                  label: 'إعدادات السيرفر',
+                  textColor: Colors.white,
+                  onPressed: () => _showServerSettingsDialog(context),
+                )
+              : null,
+        ),
+      );
   }
 
   void _onSendOtpPressed(BuildContext context) {
@@ -361,23 +387,28 @@ class _LoginViewState extends State<_LoginView> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: BlocConsumer<AuthCubit, AuthState>(
-                listener: (context, state) {
+                listener: (context, state) async {
                   if (state is AuthSuccess) {
-                    Navigator.pushReplacement(
-                      context,
+                    await SessionTokenStore.saveUserSession(state.user.toJson());
+                    if (!context.mounted) return;
+                    Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(
                         builder: (_) => DashboardScreen(
                           user: state.user,
                           patient: state.patient,
                         ),
                       ),
+                      (route) => false,
                     );
                   } else if (state is AuthError) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(state.message),
-                        backgroundColor: AppColors.vitalCritical,
-                      ),
+                    final isConn = state.message.contains('اتصال') ||
+                        state.message.contains('الوصول') ||
+                        state.message.contains('مهلة') ||
+                        state.message.contains('الشبكة');
+                    _showAuthErrorSnackBar(
+                      context,
+                      state.message,
+                      isConnectionError: isConn,
                     );
                   }
                 },
@@ -387,42 +418,30 @@ class _LoginViewState extends State<_LoginView> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // شعار وهوية العالمية للرعاية المنزلية
+                      // شعار وهوية عناية للرعاية المنزلية
                       Center(
                         child: Container(
-                          width: 80,
-                          height: 80,
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: AppColors.getSurface(context),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.getPrimary(context).withValues(alpha: 0.2),
-                              width: 1.5,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.getPrimary(context).withValues(alpha: 0.08),
-                                blurRadius: 16,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
+                          constraints: const BoxConstraints(maxWidth: 268),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 14,
                           ),
-                          child: ClipOval(
-                            child: Image.asset(
-                              'assets/images/enaya_logo.png',
-                              fit: BoxFit.contain,
-                              errorBuilder: (context, error, stackTrace) => Container(
-                                decoration: BoxDecoration(
-                                  color: AppColors.getPrimaryLight(context),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.local_hospital_rounded,
-                                  size: 40,
-                                  color: AppColors.getPrimary(context),
-                                ),
-                              ),
+                          decoration: BoxDecoration(
+                            color: AppColors.getCardBg(context),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: AppColors.getBorder(context),
+                              width: 1,
+                            ),
+                          ),
+                          child: Image.asset(
+                            'assets/images/enaya_logo.png',
+                            height: 52,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) => Icon(
+                              Icons.local_hospital_rounded,
+                              size: 40,
+                              color: AppColors.getPrimary(context),
                             ),
                           ),
                         ),
@@ -559,7 +578,7 @@ class _LoginViewState extends State<_LoginView> {
                                 ),
                                 decoration: InputDecoration(
                                   labelText: 'الاسم الكامل *',
-                                  hintText: 'مثال: عبدالرحمن محمد الشهري',
+                                  hintText: 'أدخل الاسم الثلاثي',
                                   filled: true,
                                   fillColor: AppColors.getSurface(context),
                                   prefixIcon: Icon(Icons.person_outline_rounded, color: AppColors.getPrimary(context)),
@@ -684,7 +703,7 @@ class _LoginViewState extends State<_LoginView> {
                               onChanged: (_) => setState(() {}),
                               decoration: InputDecoration(
                                 labelText: 'رقم الجوال أو البريد الإلكتروني',
-                                hintText: '05X XXX XXXX أو doctor@alalameya.sa',
+                                hintText: '05X XXX XXXX أو doctor@enayahomecare.sa',
                                 filled: true,
                                 fillColor: AppColors.getSurface(context),
                                 prefixIcon: FittedBox(
